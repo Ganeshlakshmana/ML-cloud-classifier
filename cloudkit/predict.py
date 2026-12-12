@@ -36,7 +36,7 @@ def load_models(ckpt_paths, device):
         m = create_model(ck["model_name"], len(ck["classes"]), ck["img_size"], pretrained=False)
         m.load_state_dict(ck["state_dict"]); m.eval().to(device)
         tf = build_transforms(ck["img_size"], ck["mean"], ck["std"], ck["mask"], ck["mask_ratio"],
-                              ck["crop"], train=False, clean=ck.get("clean"))
+                              ck["crop"], train=False, clean=ck.get("clean"), zoom=ck.get("zoom"))
         models.append((m, tf, ck))
         print(f"[info] loaded {p}: {ck['model_name']} @ {ck['img_size']}px, epoch {ck.get('epoch')}, "
               f"split: {ck.get('split', '?')}")

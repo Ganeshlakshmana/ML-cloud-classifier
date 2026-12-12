@@ -364,7 +364,7 @@ class Preprocess:
 
 
 def build_transforms(size, mean, std, mask=True, mask_ratio=0.98, crop=True, train=True, robust=True,
-                     clean=None, aug=None):
+                     clean=None, aug=None, zoom=None):
     """clean: obstruction-mask png -> SkyClean right after geometry. aug: None/'robust'/'none'/'sky'
     ('sky' = geometry + brightness/contrast only: keeps the colour (red/blue ratio) cues)."""
     import torch
@@ -374,6 +374,11 @@ def build_transforms(size, mean, std, mask=True, mask_ratio=0.98, crop=True, tra
     if clean:
         from skyprep import SkyClean
         pres.append(SkyClean(clean))
+    if zoom:
+        from skyprep import ZenithZoom
+        pres.append(ZenithZoom(zoom))
+        if mask:
+            pres.append(ReMask(mask_ratio))
     if aug is not None:
         robust = aug == "robust"
     to_tensor = [T.PILToTensor(), T.ToDtype(torch.float32, scale=True)]
