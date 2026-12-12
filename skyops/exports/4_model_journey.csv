@@ -1,0 +1,11 @@
+model,heldout_macro_f1,ci_low,ci_high,worst_fold,best_fold
+"DINOv2 frozen, raw images",0.8802,0.8593,0.8998,0.8195,0.9218
+DINOv2 frozen + obstruction cleaning,0.9007,0.8814,0.9192,0.8672,0.9263
+"ConvNeXt, raw images",0.8953,0.874,0.9123,0.8783,0.913
+ConvNeXt + cleaning + colour-safe aug,0.9232,0.905,0.9395,0.9015,0.9403
+... without class weights,0.9245,0.9061,0.9412,0.8964,0.9422
+... seed 1 (Nebius H100),0.9226,0.906,0.9393,0.9145,0.9321
+... layer-wise LR decay (Nebius),0.9233,0.9058,0.9393,0.8964,0.9431
+DINOv2 + sky physics features,0.9121,0.8938,0.9293,0.8926,0.9346
+"Ensemble v1 (uploaded, LB 0.93)",0.9284,0.9121,0.9436,0.9116,0.9426
+Ensemble v2 (2 seeds + physics),0.9347,0.9188,0.9492,0.9107,0.9493

@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "skyops/data"
 PORT = 8766
+RETRAIN_EVERY = 3            # must match the n8n router's RETRAIN_EVERY
 TOOLS = Path("/private/tmp/claude-501/s/404978499482/scratchpad/tools")   # key-only ssh wrapper for Nebius
 IMPACT = {"Clear sky": ("high, stable", 0), "Cumulonimbus/Nimbostratus": ("very low, storm", 3),
           "Cumulus": ("high but broken", 3), "Stratocumulus/Altostratus": ("reduced, variable", 2),
@@ -132,7 +133,7 @@ def offline_router(p):
     """Same decision logic as the n8n Code node, for rehearsals without n8n (no Claude text)."""
     trusted = p["conf"] >= 0.6
     route = "review" if not trusted else ("alert" if p["pred_name"] != p["prev_regime"] and p["pred_name"] == p["last_trusted"] else "log")
-    return dict(id=p["id"], route=route, retrain=p["labels_since_retrain"] >= 5, briefing="(offline: no Claude)",
+    return dict(id=p["id"], route=route, retrain=p["labels_since_retrain"] >= RETRAIN_EVERY, briefing="(offline: no Claude)",
                 reasoning="(offline: no Claude)", review_form=f"http://localhost:{PORT}/label?id={p['id']}"
                 f"&label={urllib.parse.quote(p['pred_name'])}&sure=offline")
 
@@ -145,21 +146,32 @@ def post(url, payload):
 
 
 def launch_retrain(go):
-    """Retrain request from n8n -> Nebius GPU job with the expert labels (dry run unless --retrain)."""
+    """n8n asked for a retrain -> upload the expert labels to Nebius and queue a short fine-tune that starts
+    as soon as the GPU slice is free (expert-labelled hard skies are added to the training folds via
+    --extra-csv). Dry run (prints the plan) unless --retrain."""
     srv = "/home/nebius2/skyclass"
-    cmd = (f"cd {srv} && nohup ~/hackathon/bin/python cloudkit/cv.py --csv {srv}/data/skyclass/train_labels.csv "
-           f"--img-dir {srv}/data/skyclass/images --id-col image_id --label-col label --model convnext_tiny.in12k_ft_in1k "
-           f"--img-size 288 --epochs 3 --only-folds 0 --clean cloudkit/assets/obstruction_mask_256.png --aug sky "
-           f"--tag skyops_retrain > runs/log_skyops_retrain.txt 2>&1 &")
+    names = day["classes"]
+    labs = [l for l in state["labels"] if l["label"] in names]
+    rows = "file,label\n" + "".join(f"{srv}/data/skyclass/images/{l['id']}.png,{names.index(l['label'])}\n" for l in labs)
+    tag = "skyops_retrain_" + time.strftime("%H%M")
+    job = (f"while pgrep -f '[c]loudkit/cv.py' >/dev/null; do sleep 20; done; cd {srv} && ~/hackathon/bin/python -u "
+           f"cloudkit/cv.py --csv {srv}/data/skyclass/train_labels.csv --img-dir {srv}/data/skyclass/images "
+           f"--id-col image_id --label-col label --model convnext_tiny.in12k_ft_in1k --img-size 288 --epochs 3 "
+           f"--only-folds 0 --clean cloudkit/assets/obstruction_mask_256.png --aug sky "
+           f"--extra-csv runs/{tag}_labels.csv --tag {tag}")
     n = state["labels_since_retrain"]
     if go and (TOOLS / "r").exists():
-        r = subprocess.run([str(TOOLS / "r"), cmd], capture_output=True, text=True, timeout=60)
-        event("retrain", f"n8n requested a retrain after {n} expert labels -> Nebius GPU job started "
-              f"({'ok' if r.returncode == 0 else 'failed: ' + r.stderr[-120:]})")
+        up = subprocess.run([str(TOOLS / "r"), f"cat > {srv}/runs/{tag}_labels.csv"], input=rows, text=True,
+                            capture_output=True, timeout=60)
+        r = subprocess.run([str(TOOLS / "r"), f"nohup bash -c {json.dumps(job)} > {srv}/runs/log_{tag}.txt 2>&1 &"],
+                           capture_output=True, text=True, timeout=60)
+        ok = up.returncode == 0 and r.returncode == 0
+        event("retrain", f"n8n requested a retrain after {n} expert labels -> {len(labs)} labels uploaded, Nebius GPU "
+              f"job '{tag}' queued ({'ok' if ok else 'FAILED ' + (up.stderr + r.stderr)[-120:]})")
     else:
-        event("retrain", f"n8n requested a retrain after {n} expert labels -> Nebius job (dry run): {cmd[:90]}...")
+        event("retrain", f"n8n requested a retrain after {n} expert labels -> Nebius job '{tag}' (dry run; add --retrain)")
     with lock:
-        state["retrains"].append(dict(t=time.strftime("%H:%M:%S"), labels=n, launched=bool(go)))
+        state["retrains"].append(dict(t=time.strftime("%H:%M:%S"), labels=n, launched=bool(go), tag=tag))
         state["labels_since_retrain"] = 0
 
 
@@ -221,7 +233,7 @@ def main():
     print("station stays up for expert labels and the control room; Ctrl-C to stop")
     while True:
         time.sleep(1)
-        if state["labels_since_retrain"] >= 5:
+        if state["labels_since_retrain"] >= RETRAIN_EVERY:
             launch_retrain(a.retrain)
             save_state()
 

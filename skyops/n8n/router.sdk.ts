@@ -1,0 +1,39 @@
+import { workflow, node, trigger, switchCase, expr } from '@n8n/workflow-sdk';
+const frameIn = trigger({ type: 'n8n-nodes-base.webhook', version: 2.3, config: { name: 'Sky frame in', parameters: { httpMethod: 'POST', path: 'skyops-frame', responseMode: 'responseNode' } } });
+const trustRouter = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: "Trust router + solar impact", parameters: { jsCode: "// SkyOps trust router: the model's measured reliability decides what happens next.\n// Out-of-fold evidence (1,381 skies): conf >= 0.6 -> 96.7 % correct; conf < 0.6 -> 36.7 % wrong.\nconst TRUST = 0.6, RETRAIN_EVERY = 3;\nconst IMPACT = {\n  \"Clear sky\":                 [\"high, stable\", 0, \"no action - maximum yield expected\"],\n  \"Cumulonimbus/Nimbostratus\": [\"very low, storm\", 3, \"storm protocol: curtail, protect equipment, lightning watch\"],\n  \"Cumulus\":                   [\"high but broken\", 3, \"fast ramps (up to +/-50% in minutes): pre-charge battery, enable ramp-rate control\"],\n  \"Stratocumulus/Altostratus\": [\"reduced, variable\", 2, \"lower the intraday forecast, keep spinning reserve\"],\n  \"Stratus\":                   [\"low, flat (diffuse)\", 1, \"re-forecast lower; low variability - good window for maintenance\"],\n  \"Cirrostratus/Cirrus\":       [\"slightly reduced\", 1, \"thin high cloud: small diffuse loss, watch for thickening\"],\n  \"Altocumulus/Cirrocumulus\":  [\"moderate, patchy\", 2, \"patchy shading: moderate ramps, keep battery headroom\"],\n};\nconst f = $json.body ?? $json;\nconst [pv, risk, action] = IMPACT[f.pred_name] ?? [\"unknown\", 1, \"check manually\"];\nconst trusted = f.conf >= TRUST;\n// debounced: a new regime must be seen in 2 consecutive trusted frames before the operator is alerted\nconst regimeChanged = trusted && f.pred_name !== f.prev_regime && f.pred_name === f.last_trusted;\nconst route = !trusted ? \"review\" : (regimeChanged ? \"alert\" : \"log\");\nconst retrain = (f.labels_since_retrain ?? 0) >= RETRAIN_EVERY;\nconst pct = (x) => (100 * x).toFixed(0) + \"%\";\nconst top = f.top2_names.map((n, i) => `${n} (${pct(f.top2_probs[i])})`).join(\" vs \");\nconst sun = f.sun_az == null ? \"sun hidden\" : `sun at azimuth ${f.sun_az} deg, zenith ${f.sun_zen} deg`;\nconst ctx = `Sky camera frame ${f.id}: model says ${f.pred_name} at ${pct(f.conf)} confidence (${top}). ` +\n            `Cloud cover ${pct(f.cloud_cover)} of the dome, ${sun}. Previous sky regime: ${f.prev_regime ?? \"none\"}.`;\nconst prompt = route === \"alert\"\n  ? `You brief the operator of a 20 MW solar PV plant. ${ctx} Expected PV output: ${pv}; ramp risk ${risk}/3; ` +\n    `standard action: ${action}. Write exactly 2 short sentences: what changed in the sky and what the operator ` +\n    `should do in the next 30 minutes. No preamble.`\n  : `You assist a meteorologist reviewing a sky-camera cloud classifier. ${ctx} The model is unsure (below the 60% ` +\n    `trust threshold, where 37% of its answers are wrong). In at most 3 short bullet points: why these two cloud ` +\n    `types are easy to confuse, and which visual cue in an all-sky image would settle it. No preamble.`;\nreturn [{ json: { ...f, route, route_index: {alert: 0, log: 1, review: 2}[route], trusted, regime_changed: regimeChanged,\n  pv_output: pv, ramp_risk: risk, action, retrain, prompt } }];" } } });
+const routeByTrust = switchCase({ version: 3.2, config: { name: 'Route by trust', parameters: { rules: { values: [{ outputKey: 'alert', conditions: { options: { caseSensitive: true, leftValue: '', typeValidation: 'strict' }, conditions: [{ leftValue: expr('{{ $json.route }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'alert' }], combinator: 'and' } }, { outputKey: 'log', conditions: { options: { caseSensitive: true, leftValue: '', typeValidation: 'strict' }, conditions: [{ leftValue: expr('{{ $json.route }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'log' }], combinator: 'and' } }, { outputKey: 'review', conditions: { options: { caseSensitive: true, leftValue: '', typeValidation: 'strict' }, conditions: [{ leftValue: expr('{{ $json.route }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'review' }], combinator: 'and' } }] } } } });
+const briefing = node({
+  type: '@n8n/n8n-nodes-langchain.anthropic', version: 1,
+  config: { name: "Claude: operator briefing", parameters: {
+    resource: 'text', operation: 'message',
+    modelId: { __rl: true, mode: 'id', value: 'claude-haiku-5-5' },
+    messages: { values: [{ content: expr('{{ $json.prompt }}'), role: 'user' }] },
+    simplify: true,
+    options: { includeMergedResponse: true, maxTokens: 600 }
+  } }
+});
+const formatAlert = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: "Format alert", parameters: { jsCode: "const f = $('Trust router + solar impact').item.json;\nconst text = ($json.merged_response ?? (($json.content ?? []).map(b => b.text ?? '').join(' '))).trim();\nreturn [{ json: { id: f.id, route: 'alert', regime: f.pred_name, pv_output: f.pv_output, ramp_risk: f.ramp_risk, action: f.action, briefing: text, retrain: f.retrain } }];" } } });
+const respondAlert = node({ type: 'n8n-nodes-base.respondToWebhook', version: 1.5, config: { name: "Respond alert", parameters: { respondWith: 'json', responseBody: expr('{{ JSON.stringify($json) }}') } } });
+const formatLog = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: "Format log", parameters: { jsCode: "const f = $json;\nreturn [{ json: { id: f.id, route: 'log', regime: f.pred_name, pv_output: f.pv_output, ramp_risk: f.ramp_risk, retrain: f.retrain } }];" } } });
+const respondLog = node({ type: 'n8n-nodes-base.respondToWebhook', version: 1.5, config: { name: "Respond log", parameters: { respondWith: 'json', responseBody: expr('{{ JSON.stringify($json) }}') } } });
+const doubt = node({
+  type: '@n8n/n8n-nodes-langchain.anthropic', version: 1,
+  config: { name: "Claude: why unsure?", parameters: {
+    resource: 'text', operation: 'message',
+    modelId: { __rl: true, mode: 'id', value: 'claude-haiku-5-5' },
+    messages: { values: [{ content: expr('{{ $json.prompt }}'), role: 'user' }] },
+    simplify: true,
+    options: { includeMergedResponse: true, maxTokens: 600 }
+  } }
+});
+const formatReview = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: "Format review", parameters: { jsCode: "const f = $('Trust router + solar impact').item.json;\nconst text = ($json.merged_response ?? (($json.content ?? []).map(b => b.text ?? '').join(' '))).trim();\nconst qs = 'frame_id=' + encodeURIComponent(f.id) + '&model_guess=' + encodeURIComponent(f.top2_names[0]);\nreturn [{ json: { id: f.id, route: 'review', candidates: f.top2_names, reasoning: text, review_form: f.form_url + '?' + qs, retrain: f.retrain } }];" } } });
+const respondReview = node({ type: 'n8n-nodes-base.respondToWebhook', version: 1.5, config: { name: "Respond review", parameters: { respondWith: 'json', responseBody: expr('{{ JSON.stringify($json) }}') } } });
+export default workflow('skyops-router', 'SkyOps router (trust-aware cloud alerts)')
+  .add(frameIn)
+  .to(trustRouter)
+  .to(routeByTrust
+    .onCase(0, briefing.to(formatAlert.to(respondAlert)))
+    .onCase(1, formatLog.to(respondLog))
+    .onCase(2, doubt.to(formatReview.to(respondReview))))
+  .group('Operator alert', [briefing, formatAlert, respondAlert], { description: 'Trusted frame and the sky regime changed (confirmed by 2 frames): Claude writes a 2-sentence briefing for the PV operator' })
+  .group('Expert review', [doubt, formatReview, respondReview], { description: 'Model below 60% confidence (37% wrong there): Claude explains the doubt and the expert form link is returned' });

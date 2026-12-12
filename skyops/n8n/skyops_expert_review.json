@@ -2,20 +2,26 @@
  "name": "SkyOps expert review (human in the loop)",
  "nodes": [
   {
+   "id": "9d0d6343-551b-473a-a861-d99e96a81b2a",
+   "name": "Expert review form",
+   "type": "n8n-nodes-base.formTrigger",
+   "typeVersion": 2.8,
+   "position": [
+    0,
+    0
+   ],
    "parameters": {
     "formTitle": "SkyOps expert review",
     "formDescription": "The cloud classifier was unsure about this sky (below its 60% trust threshold). Look at the frame in the SkyOps station tab and choose the cloud type you see.",
     "formFields": {
      "values": [
       {
-       "fieldLabel": "Frame ID",
-       "fieldName": "frame_id",
-       "fieldType": "hiddenField"
+       "fieldType": "hiddenField",
+       "fieldName": "frame_id"
       },
       {
-       "fieldLabel": "Model's guess",
-       "fieldName": "model_guess",
-       "fieldType": "hiddenField"
+       "fieldType": "hiddenField",
+       "fieldName": "model_guess"
       },
       {
        "fieldLabel": "Cloud type you see",
@@ -74,29 +80,23 @@
      "appendAttribution": false
     }
    },
-   "name": "Expert review form",
-   "type": "n8n-nodes-base.formTrigger",
-   "typeVersion": 2.2,
-   "position": [
-    0,
-    300
-   ],
-   "webhookId": "skyops-review"
+   "webhookId": "f2015ee6-f581-457e-b0d1-c049665e82b7"
   },
   {
+   "id": "5390de85-0ec7-4b97-8067-34b89adaf808",
+   "name": "Send label to SkyOps station",
+   "type": "n8n-nodes-base.form",
+   "typeVersion": 2.6,
+   "position": [
+    224,
+    0
+   ],
    "parameters": {
     "operation": "completion",
     "respondWith": "redirect",
     "redirectUrl": "=http://localhost:8766/label?id={{ encodeURIComponent($json.frame_id) }}&label={{ encodeURIComponent($json.cloud_type) }}&model_guess={{ encodeURIComponent($json.model_guess) }}&sure={{ encodeURIComponent($json.expert_confidence) }}"
    },
-   "name": "Send label to SkyOps station",
-   "type": "n8n-nodes-base.form",
-   "typeVersion": 1,
-   "position": [
-    260,
-    300
-   ],
-   "webhookId": "skyops-review-end"
+   "webhookId": "083df115-ba8d-4a97-aa60-461f7cac306a"
   }
  ],
  "connections": {
@@ -113,7 +113,7 @@
   }
  },
  "settings": {
-  "executionOrder": "v1"
- },
- "pinData": {}
+  "executionOrder": "v1",
+  "availableInMCP": true
+ }
 }

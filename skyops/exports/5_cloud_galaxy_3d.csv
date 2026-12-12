@@ -1,0 +1,1382 @@
+x,y,z,cloud_class
+-0.5712,-0.0726,-0.0875,Cumulus
+0.6465,0.0255,0.3173,Stratus
+0.0256,0.5652,0.1647,Stratocumulus/Altostratus
+-0.6392,0.3568,0.3255,Stratocumulus/Altostratus
+0.4022,-0.0743,-0.232,Stratocumulus/Altostratus
+0.6328,-0.1328,0.1136,Stratus
+0.8443,-0.2467,0.5792,Stratus
+-0.4603,0.3224,0.0452,Cirrostratus/Cirrus
+0.0211,0.2146,-0.8091,Stratocumulus/Altostratus
+-0.2373,0.4862,0.0008,Stratocumulus/Altostratus
+-0.5784,0.2724,0.2972,Cumulus
+-0.2518,-0.6367,0.0995,Cirrostratus/Cirrus
+0.9141,-0.2691,-0.0573,Stratus
+-0.3936,-0.6142,-0.0289,Clear sky
+-0.5989,-0.5678,0.2417,Clear sky
+0.0906,0.1966,-0.6746,Stratocumulus/Altostratus
+-0.6518,0.3146,0.3007,Cumulus
+-0.5326,0.4818,0.2736,Stratocumulus/Altostratus
+0.7043,0.0003,0.3736,Stratus
+-0.0164,0.3279,-0.2735,Stratocumulus/Altostratus
+-0.5384,-0.6939,-0.2022,Clear sky
+0.6771,-0.0623,0.1167,Stratus
+-0.5067,-0.599,0.0741,Clear sky
+-0.3197,-0.3496,-0.1869,Cirrostratus/Cirrus
+-0.0,0.5725,-0.3741,Stratocumulus/Altostratus
+-0.41,-0.5941,-0.0368,Clear sky
+0.2955,0.312,-0.018,Stratocumulus/Altostratus
+-0.3404,0.0096,-0.3602,Cirrostratus/Cirrus
+-0.374,-0.0556,-0.2426,Cumulus
+-0.1941,0.469,0.048,Stratocumulus/Altostratus
+0.47,0.075,-0.6909,Stratocumulus/Altostratus
+-0.3446,-0.6298,0.0117,Clear sky
+0.2219,-0.2772,-0.0789,Cirrostratus/Cirrus
+-0.136,0.416,-0.4588,Stratocumulus/Altostratus
+-0.3857,-0.2527,-0.2203,Cirrostratus/Cirrus
+-0.2223,0.0991,-0.1282,Cirrostratus/Cirrus
+-0.2277,0.5699,0.2775,Stratocumulus/Altostratus
+-0.0046,0.4703,-0.3084,Stratocumulus/Altostratus
+-0.4115,-0.5006,0.0421,Clear sky
+-0.4127,-0.4654,0.2558,Clear sky
+0.1382,0.1029,-0.8816,Altocumulus/Cirrocumulus
+-0.2973,0.4177,-0.3619,Stratocumulus/Altostratus
+0.7707,-0.0196,0.0805,Stratus
+0.1208,-0.13,-0.7731,Cirrostratus/Cirrus
+-0.6067,0.137,0.0914,Cumulus
+-0.5872,0.1985,0.1314,Cumulus
+-0.5693,-0.5176,0.3402,Clear sky
+0.0803,0.2849,-0.858,Altocumulus/Cirrocumulus
+-0.4602,0.6156,0.4338,Stratocumulus/Altostratus
+-0.6476,0.0765,0.0422,Cumulus
+-0.4154,-0.6572,-0.012,Clear sky
+0.6397,0.1181,-0.1459,Stratocumulus/Altostratus
+0.9401,-0.1061,-0.018,Cumulonimbus/Nimbostratus
+-0.6866,0.4214,0.4649,Cumulus
+0.3487,0.2722,0.2597,Stratus
+-0.6601,0.1862,0.2681,Cumulus
+0.6344,-0.3112,-0.1402,Stratus
+0.0455,0.1396,0.1816,Stratocumulus/Altostratus
+-0.1136,0.5136,-0.1922,Stratocumulus/Altostratus
+-0.0024,0.0885,-0.4421,Stratocumulus/Altostratus
+-0.179,0.0733,-0.1481,Cirrostratus/Cirrus
+-0.6125,0.3411,0.0416,Cumulus
+0.5292,0.0973,-0.0981,Stratus
+0.5274,0.1116,0.2067,Stratocumulus/Altostratus
+0.577,-0.2876,-0.5722,Altocumulus/Cirrocumulus
+-0.3914,-0.4853,-0.1067,Clear sky
+0.8168,-0.295,-0.0591,Cumulonimbus/Nimbostratus
+-0.5032,-0.3054,0.0729,Cumulus
+-0.4101,-0.6241,0.1173,Clear sky
+-0.3622,0.5922,0.3728,Stratocumulus/Altostratus
+-0.0543,0.4123,-0.0809,Stratocumulus/Altostratus
+-0.4958,-0.5187,0.1108,Clear sky
+-0.1393,0.5057,0.3341,Stratocumulus/Altostratus
+-0.663,-0.1343,0.0153,Cumulus
+0.0925,0.1895,-0.8048,Altocumulus/Cirrocumulus
+-0.5793,-0.2847,0.1917,Clear sky
+-0.4274,-0.7378,0.1292,Clear sky
+0.1132,0.3455,-0.0371,Stratocumulus/Altostratus
+-0.7066,0.2404,0.2983,Cumulus
+-0.0056,-0.0439,-0.2443,Altocumulus/Cirrocumulus
+0.2691,0.137,-0.5322,Stratocumulus/Altostratus
+-0.3138,-0.6746,-0.0518,Clear sky
+0.7849,-0.1925,0.1172,Stratus
+-0.1282,0.5423,0.1856,Stratocumulus/Altostratus
+-0.2889,-0.5076,-0.1338,Clear sky
+-0.3979,-0.4553,0.0477,Clear sky
+-0.0554,0.6084,-0.0825,Stratocumulus/Altostratus
+-0.3976,-0.4885,-0.0029,Clear sky
+0.6122,-0.0253,0.4101,Stratus
+0.3847,0.2953,0.5895,Stratocumulus/Altostratus
+-0.3202,-0.6465,0.2561,Clear sky
+0.5618,-0.0687,0.5856,Stratus
+-0.3644,-0.2322,-0.2476,Cumulus
+0.1402,-1.0,0.1659,Clear sky
+-0.5321,-0.5347,0.1545,Clear sky
+0.3136,0.1765,-0.4025,Stratocumulus/Altostratus
+-0.2497,-0.687,0.1711,Clear sky
+-0.5714,0.3156,0.0915,Cumulus
+-0.2072,0.5982,0.1511,Stratocumulus/Altostratus
+0.0463,0.2881,-0.4104,Stratocumulus/Altostratus
+-0.0185,0.4971,-0.0237,Stratocumulus/Altostratus
+-0.1657,-0.0883,-0.4686,Cirrostratus/Cirrus
+0.9184,-0.3304,0.1838,Cumulonimbus/Nimbostratus
+-0.3293,-0.4767,-0.2707,Clear sky
+-0.4492,0.1841,-0.22,Cirrostratus/Cirrus
+-0.4279,0.338,-0.0063,Cirrostratus/Cirrus
+0.5573,0.215,0.1068,Stratocumulus/Altostratus
+-0.4306,-0.511,0.0005,Clear sky
+-0.3586,-0.172,-0.3871,Cirrostratus/Cirrus
+0.3015,0.3612,0.3085,Stratocumulus/Altostratus
+0.5919,0.0743,-0.1503,Cumulonimbus/Nimbostratus
+0.7378,0.0117,-0.0186,Cumulonimbus/Nimbostratus
+0.6203,0.186,-0.2695,Stratocumulus/Altostratus
+-0.3195,-0.469,-0.0481,Clear sky
+0.6643,-0.1423,0.6586,Stratus
+-0.6186,0.3414,0.412,Cumulus
+-0.3626,0.5061,0.0426,Stratocumulus/Altostratus
+-0.4399,-0.6248,0.3459,Clear sky
+0.0759,0.3438,-0.1804,Stratocumulus/Altostratus
+-0.4395,-0.7665,-0.0318,Clear sky
+0.7179,-0.2048,0.4108,Stratus
+0.223,0.4818,0.1876,Stratocumulus/Altostratus
+0.3748,0.3731,-0.0197,Stratocumulus/Altostratus
+-0.5346,-0.1862,0.1045,Cumulus
+-0.6883,0.196,0.0607,Cumulus
+-0.0441,-0.0698,-0.4858,Cirrostratus/Cirrus
+-0.3125,-0.6462,0.0526,Clear sky
+-0.4885,-0.5978,0.1977,Clear sky
+0.8343,-0.4359,0.1382,Stratus
+-0.1966,-0.3809,-0.2238,Cirrostratus/Cirrus
+0.3544,0.2942,0.0299,Stratocumulus/Altostratus
+0.7722,-0.0739,0.023,Stratus
+-0.136,0.591,0.2844,Stratocumulus/Altostratus
+-0.5072,-0.2171,-0.0341,Cumulus
+0.6446,-0.0534,0.3582,Stratus
+-0.6791,0.1348,0.47,Cumulus
+-0.492,0.5802,0.3238,Stratocumulus/Altostratus
+-0.3923,-0.3393,-0.2011,Cirrostratus/Cirrus
+0.7607,-0.125,0.2356,Stratus
+-0.1107,0.1174,-0.7083,Altocumulus/Cirrocumulus
+-0.5842,-0.4612,0.2201,Cirrostratus/Cirrus
+0.1955,0.554,0.1881,Stratocumulus/Altostratus
+-0.247,-0.7391,-0.1243,Cirrostratus/Cirrus
+0.5914,-0.1663,0.5447,Stratus
+-0.1419,0.6342,0.154,Stratocumulus/Altostratus
+-0.215,-0.6765,-0.5034,Cirrostratus/Cirrus
+-0.4771,-0.4687,0.0238,Clear sky
+-0.2729,-0.748,0.1939,Clear sky
+0.6479,0.235,-0.3175,Stratocumulus/Altostratus
+0.5521,0.2074,-0.3509,Stratocumulus/Altostratus
+-0.1595,0.3278,-0.2209,Stratocumulus/Altostratus
+-0.0553,-0.055,-0.8757,Altocumulus/Cirrocumulus
+-0.2184,-0.0517,-0.5322,Cirrostratus/Cirrus
+0.2094,0.3165,0.0601,Stratocumulus/Altostratus
+-0.2763,0.4453,0.049,Stratocumulus/Altostratus
+-0.6146,0.1671,0.0028,Cumulus
+-0.0201,0.7195,0.1223,Stratocumulus/Altostratus
+-0.2603,-0.1396,0.5359,Cirrostratus/Cirrus
+-0.1479,0.5594,-0.2509,Stratocumulus/Altostratus
+-0.4041,-0.4562,0.1046,Clear sky
+-0.3977,0.5395,0.0386,Stratocumulus/Altostratus
+-0.4212,-0.4754,-0.2687,Cirrostratus/Cirrus
+0.1767,-0.2232,-0.2263,Cirrostratus/Cirrus
+-0.5039,0.3125,-0.0296,Stratocumulus/Altostratus
+-0.371,-0.8075,-0.0018,Clear sky
+0.1194,0.3803,-0.0566,Stratocumulus/Altostratus
+-0.231,0.4706,-0.0696,Stratocumulus/Altostratus
+-0.4194,0.1842,-0.1323,Stratocumulus/Altostratus
+0.0492,0.4008,-0.0334,Stratocumulus/Altostratus
+-0.2001,-0.7029,-0.021,Clear sky
+-0.3428,-0.274,-0.3296,Cirrostratus/Cirrus
+-0.6483,0.2588,0.3246,Cumulus
+0.2879,0.2274,-0.326,Stratocumulus/Altostratus
+0.4769,0.1379,-0.3446,Stratocumulus/Altostratus
+-0.4834,0.2885,0.0561,Cumulus
+-0.6803,-0.3363,0.6208,Clear sky
+-0.7553,0.3799,0.415,Stratocumulus/Altostratus
+0.445,-0.0259,0.3622,Stratus
+0.2195,0.0445,-0.5143,Stratocumulus/Altostratus
+-0.605,0.3033,-0.0186,Stratocumulus/Altostratus
+-0.3546,0.0966,-0.1861,Cirrostratus/Cirrus
+-0.6012,0.4756,0.0033,Stratocumulus/Altostratus
+0.6559,-0.347,0.4485,Stratus
+0.2857,0.3749,0.0919,Stratocumulus/Altostratus
+-0.4294,-0.8349,0.0438,Clear sky
+-0.6847,0.1141,0.2642,Cirrostratus/Cirrus
+-0.1596,-0.0669,-0.5239,Cirrostratus/Cirrus
+0.6937,-0.0434,0.3479,Stratus
+0.7958,-0.5118,0.1136,Cumulonimbus/Nimbostratus
+-0.5232,-0.3738,0.1956,Clear sky
+0.6393,-0.2108,-0.0475,Stratus
+-0.0435,0.4222,-0.0975,Stratocumulus/Altostratus
+-0.2369,-0.4944,-0.2141,Cirrostratus/Cirrus
+0.27,-0.2576,-0.838,Altocumulus/Cirrocumulus
+-0.5089,0.4376,0.0997,Stratocumulus/Altostratus
+-0.5042,-0.5569,0.0775,Clear sky
+0.5769,-0.2596,0.6019,Stratus
+-0.3833,-0.7099,0.0416,Clear sky
+0.5335,0.1015,0.0982,Stratocumulus/Altostratus
+-0.4489,-0.807,0.1335,Clear sky
+-0.091,0.2288,-0.7348,Altocumulus/Cirrocumulus
+-0.161,-0.6372,-0.0128,Clear sky
+-0.1979,0.1831,-0.2303,Cirrostratus/Cirrus
+-0.4735,0.3243,-0.2976,Stratocumulus/Altostratus
+0.7979,0.0688,-0.1271,Cumulonimbus/Nimbostratus
+-0.5838,-0.4056,0.4452,Clear sky
+0.4019,0.0218,0.1465,Stratus
+-0.0458,-0.5898,-0.1405,Cirrostratus/Cirrus
+-0.5042,0.4469,0.2788,Stratocumulus/Altostratus
+-0.2794,-0.8205,-0.3034,Clear sky
+-0.4663,-0.3935,-0.0091,Clear sky
+-0.1722,0.6301,0.552,Stratocumulus/Altostratus
+0.7222,0.0637,0.0811,Stratus
+-0.7159,0.2981,0.1588,Cumulus
+0.2932,0.4999,0.1295,Stratocumulus/Altostratus
+0.8163,0.17,0.2286,Stratus
+0.4447,0.2519,0.0173,Stratocumulus/Altostratus
+-0.0595,-0.2362,-0.5722,Cirrostratus/Cirrus
+0.7187,-0.2706,-0.158,Stratocumulus/Altostratus
+0.7808,-0.0845,0.3285,Stratus
+-0.4771,-0.5973,0.0804,Clear sky
+0.2163,0.1011,0.6155,Stratus
+-0.7031,-0.5573,0.3668,Clear sky
+0.7919,-0.1567,0.0539,Stratus
+-0.632,-0.1266,0.0896,Cirrostratus/Cirrus
+0.8316,-0.1179,-0.3539,Cumulonimbus/Nimbostratus
+-0.5714,0.5765,0.4789,Stratocumulus/Altostratus
+-0.3082,-0.7128,-0.3439,Clear sky
+0.9846,-0.0797,0.0192,Cumulonimbus/Nimbostratus
+-0.3409,0.6995,0.1672,Stratocumulus/Altostratus
+0.6792,0.003,0.6385,Stratus
+0.3413,0.1809,-0.3619,Stratocumulus/Altostratus
+0.7964,0.0024,0.0222,Stratus
+-0.6809,0.2982,0.1226,Cirrostratus/Cirrus
+-0.1339,-0.2635,-0.4576,Cirrostratus/Cirrus
+-0.4762,-0.6291,0.0838,Clear sky
+0.7315,-0.2243,0.4461,Stratus
+-0.4726,-0.0587,0.113,Cumulus
+-0.554,0.4261,0.0211,Cumulus
+-0.5265,-0.567,0.038,Clear sky
+0.1064,-0.0636,-0.4098,Altocumulus/Cirrocumulus
+0.4929,0.0694,-0.3006,Stratocumulus/Altostratus
+-0.0932,0.1103,-0.7101,Altocumulus/Cirrocumulus
+-0.4883,-0.4656,-0.0481,Clear sky
+0.7077,0.0586,0.0717,Stratus
+0.578,-0.6443,0.3614,Stratus
+0.6379,-0.4508,0.472,Stratus
+0.8595,-0.0212,-0.2465,Cumulonimbus/Nimbostratus
+0.9168,-0.234,-0.1485,Cumulonimbus/Nimbostratus
+-0.1872,0.4111,-0.178,Stratocumulus/Altostratus
+0.5222,0.0527,0.1496,Stratocumulus/Altostratus
+-0.6601,0.2818,0.0692,Stratocumulus/Altostratus
+-0.3342,-0.7075,-0.202,Clear sky
+-0.4289,-0.7259,0.2801,Clear sky
+-0.5109,-0.5887,0.3116,Clear sky
+0.9216,-0.0686,0.0884,Stratus
+-0.7316,0.3954,0.3657,Cumulus
+-0.2357,-0.0109,-0.4976,Cirrostratus/Cirrus
+0.2263,0.5163,-0.1232,Stratocumulus/Altostratus
+-0.4936,-0.6156,0.5151,Clear sky
+0.0217,-0.1665,-0.0983,Cirrostratus/Cirrus
+0.5347,-0.4291,0.6668,Stratus
+0.6528,0.1466,-0.1539,Stratocumulus/Altostratus
+0.6202,0.1096,-0.1121,Cumulonimbus/Nimbostratus
+-0.6395,0.261,0.2596,Cumulus
+-0.5429,0.2692,0.0164,Altocumulus/Cirrocumulus
+0.1033,0.4062,-0.3881,Stratocumulus/Altostratus
+0.5864,0.1155,-0.2552,Stratocumulus/Altostratus
+-0.4993,-0.5925,0.031,Clear sky
+0.8377,-0.0373,-0.002,Stratocumulus/Altostratus
+-0.4607,-0.602,0.0917,Clear sky
+-0.3774,-0.3312,-0.4751,Cirrostratus/Cirrus
+0.8363,-0.2746,0.3841,Stratus
+0.2216,0.4006,0.3234,Stratocumulus/Altostratus
+0.0848,0.1322,-0.7109,Altocumulus/Cirrocumulus
+0.4494,0.1415,-0.8236,Stratocumulus/Altostratus
+0.8633,-0.1298,0.1369,Cumulonimbus/Nimbostratus
+0.0081,0.3982,-0.4261,Stratocumulus/Altostratus
+-0.1302,-0.1687,-0.5758,Cirrostratus/Cirrus
+-0.5221,-0.2361,0.2168,Cirrostratus/Cirrus
+-0.5765,0.4713,0.1012,Cumulus
+0.7062,0.034,0.1413,Stratus
+-0.3485,-0.8036,0.0395,Clear sky
+-0.3861,-0.7247,0.0936,Clear sky
+0.6466,0.2706,0.1722,Stratus
+0.765,0.0484,0.0812,Stratocumulus/Altostratus
+0.6145,0.1548,-0.0513,Stratocumulus/Altostratus
+0.8315,-0.2333,0.3953,Stratus
+-0.3519,-0.742,0.0048,Clear sky
+0.5031,0.2363,-0.1954,Stratocumulus/Altostratus
+-0.0667,-0.153,-0.986,Altocumulus/Cirrocumulus
+-0.0958,-0.7569,-0.3214,Cirrostratus/Cirrus
+-0.1427,-0.3575,0.0156,Cirrostratus/Cirrus
+-0.0631,0.4071,-0.3466,Stratocumulus/Altostratus
+-0.3767,-0.6978,0.2275,Clear sky
+0.4422,0.413,0.2809,Stratocumulus/Altostratus
+-0.1092,0.5671,0.3769,Stratocumulus/Altostratus
+0.5039,0.0448,0.1886,Stratocumulus/Altostratus
+-0.5677,0.029,0.4593,Cumulus
+-0.3924,0.4513,-0.0288,Stratocumulus/Altostratus
+0.5057,0.0719,0.397,Stratus
+0.5799,0.2673,0.1262,Stratus
+-0.4756,-0.4506,0.0489,Clear sky
+-0.4853,-0.7188,-0.0862,Clear sky
+0.1434,0.2619,-0.5094,Stratocumulus/Altostratus
+0.6699,-0.4322,0.6086,Stratus
+-0.5524,-0.527,0.2398,Clear sky
+-0.4031,0.4111,0.0959,Cumulus
+-0.3474,-0.6553,0.0946,Cirrostratus/Cirrus
+0.5812,-0.2224,0.4927,Stratus
+0.4039,-0.0629,-0.6645,Altocumulus/Cirrocumulus
+0.2757,0.0133,0.1353,Stratus
+-0.5443,-0.3416,0.1618,Cirrostratus/Cirrus
+-0.4616,-0.5567,0.3763,Clear sky
+0.3841,0.1625,0.7971,Stratus
+0.9541,0.025,-0.1412,Stratus
+0.1355,0.3232,-0.6198,Stratocumulus/Altostratus
+0.0208,0.6777,0.1118,Stratocumulus/Altostratus
+0.6885,-0.1336,0.3492,Stratus
+-0.5315,0.3342,-0.1878,Stratocumulus/Altostratus
+0.9042,-0.1349,-0.0085,Cumulonimbus/Nimbostratus
+-0.668,0.061,0.1957,Cirrostratus/Cirrus
+-0.4198,0.5547,-0.0989,Stratocumulus/Altostratus
+0.1213,-0.0267,-0.5228,Cirrostratus/Cirrus
+0.2417,0.3521,-0.1063,Stratocumulus/Altostratus
+0.0795,0.3449,-0.0655,Stratocumulus/Altostratus
+-0.4602,0.5099,0.156,Stratocumulus/Altostratus
+-0.3556,0.1686,-0.0168,Cirrostratus/Cirrus
+-0.1337,-0.1267,-0.218,Cirrostratus/Cirrus
+-0.6542,-0.3145,0.3255,Clear sky
+-0.4831,-0.4808,0.2104,Clear sky
+-0.5408,0.3275,-0.0631,Cumulus
+0.3056,-0.2388,-0.2603,Cirrostratus/Cirrus
+-0.4879,-0.5975,0.0995,Clear sky
+0.5293,0.087,-0.5538,Stratocumulus/Altostratus
+-0.5198,0.0285,-0.3229,Cumulus
+-0.3542,0.5425,0.1153,Stratocumulus/Altostratus
+0.8477,-0.1894,0.2076,Stratus
+-0.102,-0.1254,0.0306,Cirrostratus/Cirrus
+0.8445,-0.1912,0.1026,Cumulonimbus/Nimbostratus
+-0.405,0.2816,-0.0222,Cirrostratus/Cirrus
+-0.2685,-0.5884,-0.2165,Cirrostratus/Cirrus
+0.4638,-0.0709,0.6109,Stratus
+0.4295,-0.1615,-0.9054,Altocumulus/Cirrocumulus
+-0.2453,0.5964,-0.0616,Stratocumulus/Altostratus
+-0.5263,-0.3989,0.0583,Clear sky
+0.8832,0.0821,0.0724,Cumulonimbus/Nimbostratus
+0.0359,-0.1912,-0.3955,Cirrostratus/Cirrus
+-0.3435,0.4916,0.0299,Stratocumulus/Altostratus
+0.1761,0.4886,0.2184,Stratocumulus/Altostratus
+-0.4459,0.0324,-0.2273,Cirrostratus/Cirrus
+-0.541,0.6763,0.3591,Stratocumulus/Altostratus
+-0.4305,0.6612,0.5966,Stratocumulus/Altostratus
+-0.247,0.6978,0.1914,Stratocumulus/Altostratus
+0.7425,-0.0923,0.2363,Stratus
+0.078,-0.2714,-0.8751,Altocumulus/Cirrocumulus
+-0.1447,-0.5253,-0.2857,Cirrostratus/Cirrus
+0.1883,0.0176,-0.6855,Altocumulus/Cirrocumulus
+-0.3841,-0.6382,0.2187,Clear sky
+-0.4817,0.1345,0.0653,Cumulus
+-0.1449,0.1902,0.0119,Cirrostratus/Cirrus
+0.3444,-0.2453,0.3011,Stratocumulus/Altostratus
+-0.1996,0.5211,0.0694,Stratocumulus/Altostratus
+0.1583,0.3372,-0.0029,Stratocumulus/Altostratus
+0.9163,-0.0083,-0.0503,Cumulonimbus/Nimbostratus
+-0.4666,-0.6288,-0.0551,Clear sky
+-0.4695,-0.5195,0.0363,Clear sky
+0.7351,0.0523,0.4305,Stratus
+-0.2971,-0.9024,-0.1844,Clear sky
+0.3908,0.3017,0.342,Stratus
+-0.4747,-0.4481,0.0735,Clear sky
+-0.612,0.5769,0.5664,Cumulus
+0.1995,0.2558,-0.1706,Stratocumulus/Altostratus
+-0.5367,0.3198,-0.1257,Stratocumulus/Altostratus
+-0.2419,-0.8649,0.1094,Clear sky
+0.6869,0.0563,0.263,Stratus
+0.3481,-0.3806,-0.6286,Altocumulus/Cirrocumulus
+0.7561,-0.4307,0.2492,Stratus
+-0.6293,-0.1734,0.0626,Clear sky
+-0.4314,-0.7101,0.1007,Clear sky
+-0.0943,-0.1377,-0.4706,Cirrostratus/Cirrus
+0.5181,0.4066,-0.143,Stratocumulus/Altostratus
+0.355,0.418,0.1687,Stratocumulus/Altostratus
+0.153,0.0975,-0.7624,Altocumulus/Cirrocumulus
+-0.4282,0.4732,-0.1768,Stratocumulus/Altostratus
+-0.521,0.4171,0.048,Stratocumulus/Altostratus
+-0.7315,0.2217,0.2587,Cumulus
+0.4974,-0.0273,0.6455,Stratus
+0.5216,-0.0243,0.4029,Stratus
+0.502,0.0327,0.4275,Stratocumulus/Altostratus
+0.5806,0.1169,-0.2034,Stratocumulus/Altostratus
+-0.2602,0.1796,-0.5228,Altocumulus/Cirrocumulus
+0.7263,-0.6153,0.676,Stratus
+0.41,0.2849,0.225,Stratocumulus/Altostratus
+-0.1437,0.6753,0.4903,Stratocumulus/Altostratus
+0.8225,-0.5468,0.255,Stratus
+-0.1492,-0.0087,-0.5324,Cirrostratus/Cirrus
+0.8548,-0.0454,-0.1664,Cumulonimbus/Nimbostratus
+-0.5825,0.3019,-0.1738,Cumulus
+0.5409,-0.0791,0.3956,Stratus
+0.7293,-0.4248,0.2616,Stratus
+-0.2535,-0.4788,-0.2704,Cirrostratus/Cirrus
+-0.3913,-0.6694,0.1186,Clear sky
+0.0752,-0.1547,-0.4668,Cirrostratus/Cirrus
+-0.4994,0.321,-0.2062,Cumulus
+-0.6077,-0.0267,0.144,Cirrostratus/Cirrus
+-0.5045,-0.5667,0.1531,Clear sky
+0.4359,0.1033,0.7494,Stratus
+0.4922,-0.0593,0.5502,Stratus
+-0.5717,0.6012,0.4035,Stratocumulus/Altostratus
+-0.4576,-0.6827,0.2718,Clear sky
+-0.4838,-0.5652,0.0935,Clear sky
+0.8316,-0.0773,-0.2619,Cumulonimbus/Nimbostratus
+0.708,0.203,0.1957,Cumulonimbus/Nimbostratus
+0.8646,-0.1933,0.189,Stratus
+-0.3778,-0.2838,0.5207,Cirrostratus/Cirrus
+-0.3224,-0.7163,0.1307,Cirrostratus/Cirrus
+0.7358,0.1978,-0.0862,Stratocumulus/Altostratus
+-0.6655,-0.5979,0.2776,Clear sky
+0.1887,0.3333,-0.5088,Stratocumulus/Altostratus
+0.8769,0.1553,-0.0812,Cumulonimbus/Nimbostratus
+-0.5949,-0.3009,0.2058,Clear sky
+-0.3915,-0.4517,-0.0923,Cirrostratus/Cirrus
+0.6183,0.1659,-0.1628,Stratocumulus/Altostratus
+-0.4836,0.3024,-0.2419,Stratocumulus/Altostratus
+-0.6082,-0.5069,0.2512,Clear sky
+-0.4261,0.5827,0.4286,Stratocumulus/Altostratus
+0.4664,0.3054,0.1241,Stratocumulus/Altostratus
+0.7665,-0.0224,0.1618,Stratus
+-0.2928,-0.8867,0.077,Clear sky
+-0.0757,-0.9469,-0.2605,Clear sky
+-0.2234,0.235,-0.6929,Altocumulus/Cirrocumulus
+0.5647,0.0945,0.0202,Stratocumulus/Altostratus
+0.146,0.2825,0.1172,Stratocumulus/Altostratus
+-0.4068,0.5091,0.0354,Stratocumulus/Altostratus
+0.3424,0.3403,0.0947,Stratocumulus/Altostratus
+-0.1235,0.0737,-0.5329,Cirrostratus/Cirrus
+-0.5158,0.3981,-0.249,Stratocumulus/Altostratus
+-0.441,0.6148,0.2365,Stratocumulus/Altostratus
+0.3895,-0.5083,0.6155,Stratus
+0.7811,-0.0215,0.4501,Stratus
+0.286,0.1675,-0.5425,Cirrostratus/Cirrus
+-0.3163,0.5351,0.0739,Stratocumulus/Altostratus
+-0.441,-0.4969,0.2614,Clear sky
+0.5074,0.1401,0.0906,Stratocumulus/Altostratus
+-0.7939,0.1021,0.1531,Cumulus
+-0.4261,-0.4931,0.0139,Clear sky
+-0.1917,0.1092,0.2547,Cirrostratus/Cirrus
+-0.6029,0.3162,0.1676,Cumulus
+0.6356,-0.6171,0.472,Stratus
+-0.3264,0.3868,0.2929,Stratocumulus/Altostratus
+-0.3828,-0.579,0.2327,Clear sky
+0.6251,-0.6347,0.5268,Stratus
+0.685,0.1203,-0.2401,Stratocumulus/Altostratus
+0.4916,0.0981,-0.0414,Stratocumulus/Altostratus
+0.6073,0.056,0.0992,Stratus
+0.684,-0.0402,-0.3255,Stratus
+-0.5119,-0.0539,-0.2042,Cirrostratus/Cirrus
+-0.2904,0.1339,-0.4898,Altocumulus/Cirrocumulus
+-0.6138,0.3317,0.068,Cumulus
+0.7335,-0.4347,0.5154,Stratus
+-0.59,0.3407,0.0701,Cumulus
+0.2752,0.3476,0.3263,Stratocumulus/Altostratus
+0.3108,0.1547,-0.884,Stratocumulus/Altostratus
+-0.1191,0.5253,0.0252,Stratocumulus/Altostratus
+-0.1514,0.5067,-0.3624,Stratocumulus/Altostratus
+0.55,0.0891,0.1909,Stratocumulus/Altostratus
+0.7179,-0.0062,-0.1358,Stratocumulus/Altostratus
+0.8444,-0.297,0.1402,Stratus
+-0.1799,-0.8738,-0.0761,Clear sky
+-0.6581,-0.2032,-0.1382,Cirrostratus/Cirrus
+-0.3893,-0.6897,-0.4664,Cirrostratus/Cirrus
+0.1674,0.2839,0.2538,Stratocumulus/Altostratus
+-0.6044,0.0469,0.0648,Cumulus
+0.1453,0.5266,-0.2093,Stratocumulus/Altostratus
+-0.3134,-0.0994,-0.5233,Cirrostratus/Cirrus
+0.5717,0.0486,-0.2001,Stratocumulus/Altostratus
+-0.3866,-0.4876,-0.1039,Clear sky
+-0.6392,0.0135,0.0499,Cumulus
+-0.6976,0.3334,0.2062,Cumulus
+-0.3939,-0.467,-0.0668,Cirrostratus/Cirrus
+0.0298,0.5633,0.6962,Stratocumulus/Altostratus
+-0.344,0.1332,-0.2012,Stratocumulus/Altostratus
+0.8177,-0.3935,0.7436,Stratus
+0.0693,0.1543,-0.7719,Altocumulus/Cirrocumulus
+0.7144,0.1454,-0.2596,Stratocumulus/Altostratus
+-0.1148,-0.0732,-0.4239,Cirrostratus/Cirrus
+-0.2195,-0.759,0.2078,Clear sky
+-0.3797,-0.7026,0.2547,Clear sky
+-0.4371,-0.6943,0.0236,Clear sky
+-0.4776,0.5832,0.2381,Stratocumulus/Altostratus
+-0.3808,-0.5679,-0.1547,Cirrostratus/Cirrus
+-0.4319,-0.7248,0.1682,Clear sky
+-0.6155,0.2352,0.0173,Cumulus
+0.1926,0.1634,-0.5654,Stratocumulus/Altostratus
+-0.2798,0.5884,0.0853,Stratocumulus/Altostratus
+-0.1535,0.5698,-0.2478,Stratocumulus/Altostratus
+0.2528,0.05,0.1229,Cirrostratus/Cirrus
+-0.1768,-0.4336,-0.0556,Cirrostratus/Cirrus
+-0.2274,0.7012,0.2701,Stratocumulus/Altostratus
+-0.3482,0.4442,0.1025,Stratocumulus/Altostratus
+0.7562,-0.2634,-0.2022,Cumulonimbus/Nimbostratus
+0.2281,0.5113,-0.0874,Stratocumulus/Altostratus
+-0.6684,-0.0416,-0.042,Cirrostratus/Cirrus
+-0.1595,0.4199,-0.3113,Stratocumulus/Altostratus
+0.1257,0.4048,-0.5217,Stratocumulus/Altostratus
+-0.1649,0.6305,0.2175,Stratocumulus/Altostratus
+0.8093,-0.2922,-0.0734,Cumulonimbus/Nimbostratus
+-0.0956,0.2953,-0.52,Stratocumulus/Altostratus
+-0.2529,0.4425,-0.2218,Cirrostratus/Cirrus
+-0.448,0.4479,-0.0745,Stratocumulus/Altostratus
+0.7619,0.1259,0.1816,Stratus
+0.0367,0.4853,-0.5311,Stratocumulus/Altostratus
+0.1319,0.3178,0.1153,Stratocumulus/Altostratus
+0.5189,0.3218,-0.0227,Stratocumulus/Altostratus
+-0.7241,0.098,0.2275,Cumulus
+0.1933,0.5086,0.1128,Stratocumulus/Altostratus
+-0.4886,0.3055,-0.2977,Altocumulus/Cirrocumulus
+0.3394,0.3173,0.0493,Stratocumulus/Altostratus
+-0.5042,-0.7577,0.1577,Clear sky
+-0.1732,0.6778,0.5959,Stratocumulus/Altostratus
+-0.5859,-0.3555,0.2201,Clear sky
+0.6583,0.1725,-0.1603,Stratocumulus/Altostratus
+0.4473,-0.1473,-0.9491,Altocumulus/Cirrocumulus
+-0.0309,0.3403,-0.7394,Altocumulus/Cirrocumulus
+-0.5614,-0.4048,0.152,Clear sky
+-0.3714,-0.4631,0.0133,Clear sky
+-0.0859,0.2758,-0.6478,Stratocumulus/Altostratus
+-0.5153,0.2982,0.1285,Stratocumulus/Altostratus
+0.0458,-0.615,0.0411,Cirrostratus/Cirrus
+-0.3284,-0.8044,0.1655,Clear sky
+-0.1523,-0.2344,-0.3074,Cirrostratus/Cirrus
+-0.4103,-0.7624,0.0769,Clear sky
+-0.428,-0.8239,0.1826,Clear sky
+-0.0573,-0.3967,-0.5546,Cirrostratus/Cirrus
+0.7385,0.1563,0.0458,Stratus
+-0.1795,0.361,0.1999,Stratocumulus/Altostratus
+-0.5336,0.1609,-0.0689,Cumulus
+-0.1193,0.4162,-0.4194,Stratocumulus/Altostratus
+0.9986,-0.2336,-0.0572,Cumulonimbus/Nimbostratus
+-0.481,-0.439,0.1781,Clear sky
+-0.4347,0.6831,0.2062,Stratocumulus/Altostratus
+-0.5333,0.3224,0.0596,Stratocumulus/Altostratus
+-0.3235,0.4551,-0.0837,Stratocumulus/Altostratus
+0.6545,0.2182,-0.2504,Stratocumulus/Altostratus
+-0.2576,0.6838,0.1749,Stratocumulus/Altostratus
+0.4978,0.3095,0.2102,Stratocumulus/Altostratus
+-0.6092,0.1462,0.0741,Cumulus
+-0.7317,0.1806,0.109,Cumulus
+0.0314,0.0328,-0.1522,Cirrostratus/Cirrus
+0.3244,0.5144,0.4964,Stratocumulus/Altostratus
+-0.34,0.6011,0.6763,Stratocumulus/Altostratus
+0.0547,0.5466,0.3711,Stratocumulus/Altostratus
+-0.1383,-0.644,-0.4034,Clear sky
+-0.2187,-0.6911,-0.1814,Clear sky
+-0.035,-0.7208,-0.244,Cirrostratus/Cirrus
+-0.4017,-0.2761,0.1004,Cumulus
+-0.1833,0.6216,0.0099,Stratocumulus/Altostratus
+0.3171,0.2489,0.5728,Stratus
+-0.4763,-0.5326,0.0431,Clear sky
+-0.412,0.0646,0.0707,Cirrostratus/Cirrus
+-0.2357,-0.0152,-0.6639,Cirrostratus/Cirrus
+-0.6874,0.0277,0.207,Cumulus
+0.7648,0.0683,0.0651,Stratus
+0.6596,0.1267,0.3801,Stratus
+0.5289,0.0248,0.3992,Stratus
+0.1031,-0.4514,-0.3239,Cirrostratus/Cirrus
+-0.0685,-0.0277,-0.5289,Cirrostratus/Cirrus
+-0.4559,-0.5344,-0.007,Clear sky
+-0.5926,-0.5244,0.3043,Clear sky
+-0.2787,-0.6028,-0.2935,Clear sky
+-0.4466,-0.6399,0.0528,Clear sky
+0.2583,0.3019,0.4834,Stratus
+-0.5936,0.0495,-0.1899,Cirrostratus/Cirrus
+-0.5607,-0.5062,0.3774,Clear sky
+-0.5092,0.318,0.1278,Cumulus
+0.7066,-0.3299,0.2212,Cumulonimbus/Nimbostratus
+-0.4937,0.3452,0.1334,Stratocumulus/Altostratus
+0.0628,0.5612,-0.0357,Stratocumulus/Altostratus
+0.6137,-0.294,0.4413,Stratus
+-0.591,-0.6426,0.1916,Clear sky
+0.4267,0.3163,0.2016,Stratocumulus/Altostratus
+0.3468,0.4031,-0.4253,Stratocumulus/Altostratus
+-0.1847,0.667,-0.0066,Stratocumulus/Altostratus
+0.2647,0.1431,-0.3035,Stratocumulus/Altostratus
+-0.0295,-0.3996,-0.5514,Cirrostratus/Cirrus
+-0.4129,-0.039,-0.1989,Cumulus
+0.3066,0.1926,-0.2045,Stratocumulus/Altostratus
+-0.2754,-0.0739,-0.5377,Cirrostratus/Cirrus
+-0.406,-0.3588,-0.0315,Cirrostratus/Cirrus
+-0.505,0.2214,-0.021,Cumulus
+0.1904,0.1603,-0.0957,Stratocumulus/Altostratus
+0.3173,0.2678,-0.0806,Stratocumulus/Altostratus
+0.8871,0.0785,-0.1436,Cumulonimbus/Nimbostratus
+0.7939,-0.0694,0.2028,Stratus
+-0.067,0.4974,0.0784,Stratocumulus/Altostratus
+-0.2888,-0.349,-0.4643,Cirrostratus/Cirrus
+0.7296,-0.1842,-0.41,Stratus
+0.5033,0.1836,-0.2354,Stratocumulus/Altostratus
+0.8296,-0.4134,0.1695,Cumulonimbus/Nimbostratus
+0.9842,-0.0321,-0.1421,Cumulonimbus/Nimbostratus
+-0.4056,0.3436,-0.1173,Cumulus
+-0.2292,0.5189,-0.169,Stratocumulus/Altostratus
+-0.1697,0.524,-0.1605,Stratocumulus/Altostratus
+-0.6265,-0.135,0.1325,Cumulus
+-0.0291,0.2345,-0.5849,Stratocumulus/Altostratus
+-0.1898,0.6263,0.2323,Stratocumulus/Altostratus
+-0.27,-0.594,0.0981,Clear sky
+0.5369,-0.1677,0.5687,Stratocumulus/Altostratus
+0.5149,0.2838,0.0065,Stratocumulus/Altostratus
+-0.2922,-0.7902,0.3452,Clear sky
+-0.4071,0.3519,-0.0761,Stratocumulus/Altostratus
+-0.4829,-0.5933,0.151,Clear sky
+-0.474,0.553,0.0821,Stratocumulus/Altostratus
+-0.6054,-0.6458,0.1438,Clear sky
+-0.3964,-0.8551,0.1075,Clear sky
+0.4582,0.1398,-0.4679,Stratocumulus/Altostratus
+0.3311,0.2238,-0.7051,Stratocumulus/Altostratus
+-0.5813,0.0957,-0.3908,Cirrostratus/Cirrus
+-0.3525,-0.6735,0.2851,Clear sky
+-0.6651,-0.4573,0.3103,Clear sky
+0.5715,0.2019,0.3186,Stratus
+0.7601,-0.1276,0.0947,Stratus
+0.5505,0.1798,0.0478,Stratocumulus/Altostratus
+-0.081,0.2379,-0.7527,Altocumulus/Cirrocumulus
+-0.328,-0.7827,0.2564,Clear sky
+0.3344,0.3273,-0.3732,Stratocumulus/Altostratus
+0.0539,0.4082,-0.5284,Stratocumulus/Altostratus
+-0.6118,-0.5601,0.4034,Clear sky
+-0.5425,-0.7987,0.1951,Clear sky
+-0.6238,-0.4575,0.4577,Clear sky
+-0.0151,0.6783,0.1967,Stratocumulus/Altostratus
+0.0171,-0.8424,0.14,Clear sky
+0.8678,-0.0237,0.2859,Stratus
+-0.5357,-0.4031,0.124,Clear sky
+-0.1074,0.3883,0.0507,Stratocumulus/Altostratus
+0.7277,0.0936,0.1746,Stratus
+-0.1046,-0.011,-0.0836,Cirrostratus/Cirrus
+-0.6329,0.4142,0.4076,Stratocumulus/Altostratus
+-0.2917,0.578,0.4701,Stratocumulus/Altostratus
+-0.4322,0.4426,-0.1396,Stratocumulus/Altostratus
+-0.2562,0.0395,-0.0515,Cirrostratus/Cirrus
+0.3718,0.3938,0.1021,Stratocumulus/Altostratus
+-0.3452,0.5994,0.2522,Stratocumulus/Altostratus
+-0.1035,0.5583,-0.1486,Stratocumulus/Altostratus
+0.8376,0.1741,-0.1118,Cumulonimbus/Nimbostratus
+-0.4125,-0.6384,0.1244,Clear sky
+-0.071,0.5527,0.0708,Stratocumulus/Altostratus
+-0.6547,0.2507,0.0252,Cumulus
+-0.5506,0.2205,0.189,Cumulus
+0.7748,-0.2111,-0.1555,Stratus
+0.6388,-0.1814,0.0614,Stratus
+-0.7002,0.5065,0.4417,Stratocumulus/Altostratus
+0.9813,-0.334,0.0172,Cumulonimbus/Nimbostratus
+0.4057,0.0088,-0.0921,Stratocumulus/Altostratus
+-0.4682,-0.5618,0.0034,Clear sky
+-0.656,0.3619,0.2465,Cumulus
+0.3397,-0.3706,-0.6988,Cirrostratus/Cirrus
+0.6816,0.2012,0.3258,Stratus
+-0.4626,-0.7373,-0.1061,Clear sky
+-0.4492,-0.7559,-0.0006,Clear sky
+0.6257,-0.5225,0.5381,Stratus
+-0.5344,-0.5209,0.1315,Clear sky
+0.281,-0.1756,-0.8289,Cirrostratus/Cirrus
+0.4577,0.1627,-0.5276,Stratocumulus/Altostratus
+-0.5361,0.6258,0.188,Stratocumulus/Altostratus
+-0.2941,0.3199,-0.1347,Stratocumulus/Altostratus
+-0.4456,-0.2221,-0.0821,Cumulus
+0.6585,-0.0754,0.5117,Stratus
+0.5867,-0.1265,0.5948,Stratus
+0.7394,0.0013,0.0718,Stratus
+0.6619,0.2401,-0.031,Stratocumulus/Altostratus
+-0.4509,0.6965,0.5849,Stratocumulus/Altostratus
+-0.2557,0.2953,-0.2737,Cirrostratus/Cirrus
+0.5633,0.2198,0.226,Stratocumulus/Altostratus
+-0.432,0.4335,0.1248,Cumulus
+-0.5179,-0.5439,0.1894,Clear sky
+0.3941,0.295,0.0565,Stratocumulus/Altostratus
+0.0954,-0.3832,-0.3439,Cirrostratus/Cirrus
+-0.4786,-0.5233,0.2358,Clear sky
+-0.1878,0.2623,-0.6345,Cirrostratus/Cirrus
+-0.1268,0.5729,0.1043,Stratocumulus/Altostratus
+0.6392,0.1227,0.2536,Stratus
+0.0788,0.583,0.3568,Stratocumulus/Altostratus
+-0.4663,0.3115,-0.0072,Cumulus
+-0.4842,0.5626,0.3727,Stratocumulus/Altostratus
+0.026,-0.0966,-0.4201,Cirrostratus/Cirrus
+-0.4812,-0.5488,-0.1235,Clear sky
+-0.4714,0.6264,0.2143,Stratocumulus/Altostratus
+-0.4972,-0.6255,0.0489,Clear sky
+-0.583,-0.5024,0.3957,Clear sky
+-0.0429,0.6672,-0.0301,Stratocumulus/Altostratus
+0.3479,0.1432,-0.6222,Stratocumulus/Altostratus
+-0.1358,0.5258,-0.1836,Stratocumulus/Altostratus
+-0.6539,0.1394,0.0614,Cumulus
+-0.4384,-0.7713,0.1233,Clear sky
+0.4233,0.3129,-0.1212,Stratocumulus/Altostratus
+0.1105,0.497,-0.0088,Stratocumulus/Altostratus
+-0.0344,0.6464,0.0267,Stratocumulus/Altostratus
+0.9161,-0.2644,-0.2021,Cumulonimbus/Nimbostratus
+-0.3281,0.1788,-0.1322,Cirrostratus/Cirrus
+-0.4818,0.1087,-0.1126,Stratocumulus/Altostratus
+0.8135,-0.4648,0.388,Stratus
+0.3432,-0.1389,-0.7349,Altocumulus/Cirrocumulus
+0.6064,-0.2016,-0.1837,Stratus
+-0.2145,0.4648,0.33,Stratocumulus/Altostratus
+-0.4614,-0.5414,0.3967,Clear sky
+0.2272,0.453,0.2896,Stratocumulus/Altostratus
+-0.4263,-0.799,-0.0068,Clear sky
+-0.5038,-0.4822,0.0003,Clear sky
+0.9295,-0.0089,-0.2093,Stratus
+-0.259,0.4994,0.0696,Stratocumulus/Altostratus
+0.4409,0.2236,-0.3939,Stratocumulus/Altostratus
+0.2913,0.0339,-0.627,Altocumulus/Cirrocumulus
+-0.5145,-0.419,0.1999,Clear sky
+-0.6341,0.1364,0.2442,Cumulus
+-0.3692,-0.1286,-0.2003,Cirrostratus/Cirrus
+0.1893,0.4757,0.1362,Stratocumulus/Altostratus
+0.4885,0.2702,0.1623,Stratus
+-0.6399,-0.586,0.1952,Clear sky
+-0.2457,0.1016,-0.449,Cumulus
+-0.4646,0.0306,-0.3736,Cirrostratus/Cirrus
+-0.3803,0.4997,0.1351,Stratocumulus/Altostratus
+0.1102,0.1279,-0.7438,Altocumulus/Cirrocumulus
+-0.0647,-0.1936,-0.0422,Cirrostratus/Cirrus
+-0.6089,0.3914,0.125,Cumulus
+0.7017,0.166,0.0821,Cumulonimbus/Nimbostratus
+-0.3906,0.2059,0.0735,Cumulus
+-0.426,-0.6844,0.0179,Clear sky
+0.7153,-0.1946,-0.0897,Stratus
+0.876,-0.1151,0.0375,Stratus
+0.4977,0.0843,0.6233,Stratus
+0.6719,0.1743,0.2249,Stratus
+0.6535,-0.1346,0.3539,Stratus
+-0.447,0.1454,-0.0201,Cumulus
+0.6374,0.1728,0.0084,Stratus
+-0.2731,0.6639,0.3316,Stratocumulus/Altostratus
+0.0882,0.5134,0.1586,Stratocumulus/Altostratus
+0.658,-0.6697,0.6794,Stratus
+-0.3388,-0.703,0.2019,Clear sky
+0.7452,-0.3582,0.206,Stratus
+0.7857,-0.4574,0.4813,Stratus
+0.0965,0.3918,-0.4536,Stratocumulus/Altostratus
+0.5914,0.2511,0.253,Stratus
+0.6004,-0.5036,0.4306,Stratus
+0.1061,0.5301,-0.2428,Stratocumulus/Altostratus
+0.5917,0.0008,-0.2545,Stratocumulus/Altostratus
+0.2168,-0.1963,-0.674,Altocumulus/Cirrocumulus
+-0.5756,-0.4289,0.2735,Clear sky
+0.6838,-0.2403,0.2427,Stratus
+0.7674,0.0113,-0.1217,Cumulonimbus/Nimbostratus
+0.2731,0.385,-0.2696,Stratocumulus/Altostratus
+-0.6095,-0.3716,0.1437,Clear sky
+0.8885,-0.2564,-0.0525,Cumulonimbus/Nimbostratus
+-0.1015,0.4595,-0.317,Stratocumulus/Altostratus
+-0.0357,-0.0293,-0.8113,Altocumulus/Cirrocumulus
+0.7504,-0.2852,0.7238,Stratus
+0.4739,0.3248,0.2906,Stratocumulus/Altostratus
+0.7071,0.1787,0.3414,Cumulonimbus/Nimbostratus
+-0.0086,-0.0796,-0.5762,Altocumulus/Cirrocumulus
+-0.3839,0.4953,0.0635,Stratocumulus/Altostratus
+-0.432,0.1651,0.0694,Cirrostratus/Cirrus
+-0.5893,0.2524,-0.0472,Cumulus
+0.686,-0.4688,0.494,Stratus
+-0.3036,-0.1533,-0.332,Cumulus
+0.7189,-0.3306,-0.0173,Stratus
+-0.3126,0.6,0.1308,Stratocumulus/Altostratus
+-0.5965,0.228,0.0335,Cumulus
+0.0251,0.4014,-0.0554,Stratocumulus/Altostratus
+-0.3876,0.5397,0.0569,Stratocumulus/Altostratus
+0.6728,0.1173,-0.392,Stratocumulus/Altostratus
+-0.0754,0.5437,0.1502,Stratocumulus/Altostratus
+0.8187,-0.2816,0.1927,Cumulonimbus/Nimbostratus
+0.0556,0.4086,-0.1355,Stratocumulus/Altostratus
+-0.3171,0.7157,0.2753,Stratocumulus/Altostratus
+-0.5214,0.5148,0.138,Stratocumulus/Altostratus
+-0.3487,-0.8418,-0.0292,Clear sky
+0.2796,-0.0134,0.5352,Stratus
+0.7663,-0.0456,-0.3086,Stratus
+-0.5233,0.5376,0.4317,Stratocumulus/Altostratus
+-0.5358,0.253,0.0836,Cumulus
+0.1174,0.4172,-0.0098,Stratocumulus/Altostratus
+0.2089,0.1045,-0.005,Stratus
+-0.1777,0.4147,-0.4245,Stratocumulus/Altostratus
+0.5548,0.3492,-0.1622,Stratocumulus/Altostratus
+-0.5022,-0.4792,0.0792,Clear sky
+-0.2862,-0.7009,-0.1376,Cirrostratus/Cirrus
+0.4673,-0.4903,0.5297,Stratus
+-0.0143,0.4833,-0.1824,Stratocumulus/Altostratus
+0.774,-0.382,-0.0297,Cumulonimbus/Nimbostratus
+-0.3334,0.5541,0.5405,Stratocumulus/Altostratus
+-0.362,-0.8196,0.0314,Clear sky
+-0.3489,-0.0694,-0.4895,Cirrostratus/Cirrus
+-0.3062,-0.5092,0.1615,Clear sky
+-0.269,0.7197,0.4949,Stratocumulus/Altostratus
+-0.384,0.37,-0.1117,Stratocumulus/Altostratus
+-0.4691,0.4072,0.0176,Stratocumulus/Altostratus
+0.1211,0.0721,-0.6784,Stratocumulus/Altostratus
+0.7944,-0.5401,0.1862,Stratus
+0.0249,-0.0083,-0.4612,Cirrostratus/Cirrus
+-0.4458,0.5448,0.1441,Stratocumulus/Altostratus
+0.1785,0.6367,0.228,Stratocumulus/Altostratus
+-0.3968,0.7451,0.4852,Stratocumulus/Altostratus
+0.0592,-0.4967,-0.2853,Cirrostratus/Cirrus
+0.9032,-0.3045,0.0957,Cumulonimbus/Nimbostratus
+-0.2956,0.6977,0.018,Stratocumulus/Altostratus
+-0.4589,0.3501,0.0146,Stratocumulus/Altostratus
+0.0544,-0.6928,0.1284,Cirrostratus/Cirrus
+-0.2171,-0.7822,0.0441,Clear sky
+0.4846,0.263,0.3021,Stratocumulus/Altostratus
+-0.7355,0.3349,0.4817,Cumulus
+0.713,-0.5113,0.5442,Stratus
+-0.1046,-0.9279,-0.3457,Cirrostratus/Cirrus
+-0.4783,0.5352,0.0029,Stratocumulus/Altostratus
+0.127,0.3134,-0.3055,Stratocumulus/Altostratus
+-0.5845,0.6593,0.4401,Stratocumulus/Altostratus
+0.6025,0.2068,0.0803,Stratocumulus/Altostratus
+0.8661,-0.2453,0.265,Stratus
+0.2055,0.1811,-0.638,Stratocumulus/Altostratus
+-0.6426,0.065,0.161,Cumulus
+0.7521,-0.0974,0.1927,Stratocumulus/Altostratus
+0.7178,0.0541,0.3514,Stratus
+-0.5173,-0.0419,-0.0525,Cumulus
+-0.1163,0.5175,-0.2514,Stratocumulus/Altostratus
+-0.1294,0.5472,0.0669,Stratocumulus/Altostratus
+-0.1479,0.0139,-0.4695,Cirrostratus/Cirrus
+0.5967,0.2304,-0.5716,Stratocumulus/Altostratus
+0.1632,-0.0105,-0.5207,Cirrostratus/Cirrus
+0.7865,0.0521,-0.2094,Stratocumulus/Altostratus
+0.702,0.0366,0.0315,Stratus
+0.0431,0.2122,-0.0839,Stratocumulus/Altostratus
+-0.2931,0.4694,-0.038,Stratocumulus/Altostratus
+-0.3432,-0.5062,-0.3768,Cirrostratus/Cirrus
+-0.6,-0.5822,0.2996,Clear sky
+0.0823,-0.2131,-0.4461,Cirrostratus/Cirrus
+-0.4606,0.3741,0.1542,Cumulus
+0.5925,0.1492,-0.2545,Cumulonimbus/Nimbostratus
+0.8258,-0.1619,0.16,Stratus
+0.155,-0.2157,-0.1403,Cirrostratus/Cirrus
+0.9512,-0.141,-0.0705,Cumulonimbus/Nimbostratus
+0.8424,-0.1916,-0.0061,Cumulonimbus/Nimbostratus
+-0.7504,-0.2496,0.2122,Cumulus
+-0.4805,-0.7375,-0.1181,Clear sky
+-0.2863,-0.1967,-0.3184,Cirrostratus/Cirrus
+-0.2503,-0.9613,-0.1686,Clear sky
+0.5517,0.1113,0.5437,Stratus
+0.2864,0.4513,0.2059,Stratocumulus/Altostratus
+0.0446,0.4694,0.2922,Stratocumulus/Altostratus
+0.705,-0.3111,0.5554,Stratus
+-0.3285,0.2304,-0.4865,Cirrostratus/Cirrus
+0.7117,0.1525,-0.2682,Stratocumulus/Altostratus
+0.3126,0.1014,-0.8587,Altocumulus/Cirrocumulus
+-0.4908,-0.8472,0.114,Clear sky
+0.5809,-0.0031,-0.0837,Stratocumulus/Altostratus
+-0.3348,-0.8392,-0.0431,Clear sky
+-0.4872,0.417,0.202,Cumulus
+-0.6509,0.1055,-0.077,Cumulus
+-0.6041,0.5595,0.2127,Stratocumulus/Altostratus
+0.995,-0.2771,0.2966,Stratus
+0.2542,-0.2035,-0.1099,Cirrostratus/Cirrus
+0.2599,0.3254,-0.4938,Stratocumulus/Altostratus
+-0.2453,-0.1402,-0.4532,Cirrostratus/Cirrus
+-0.4613,0.5638,0.6801,Stratocumulus/Altostratus
+0.6142,0.0756,-0.1554,Stratocumulus/Altostratus
+-0.1406,-0.4806,-0.1867,Cirrostratus/Cirrus
+0.9006,-0.3695,-0.1444,Cumulonimbus/Nimbostratus
+0.5724,0.2699,-0.142,Stratocumulus/Altostratus
+0.767,-0.2996,0.2936,Stratus
+0.2152,0.371,0.03,Stratocumulus/Altostratus
+-0.4365,-0.8192,-0.1965,Clear sky
+-0.4424,0.5137,0.3642,Stratocumulus/Altostratus
+0.3785,0.1815,0.1653,Stratocumulus/Altostratus
+0.4381,0.1682,0.6907,Stratus
+0.3277,0.2743,0.7423,Stratus
+-0.4828,0.4344,0.1086,Cumulus
+0.668,-0.2824,0.2453,Stratus
+-0.126,0.6243,-0.1096,Stratocumulus/Altostratus
+-0.2811,0.2391,-0.1083,Cirrostratus/Cirrus
+0.873,0.0509,-0.0224,Cumulonimbus/Nimbostratus
+0.8046,-0.1362,-0.2657,Cumulonimbus/Nimbostratus
+0.3123,0.4146,-0.4351,Stratocumulus/Altostratus
+0.8066,-0.0212,-0.0773,Stratus
+0.6341,0.1114,-0.1774,Stratus
+0.0778,-0.2089,-0.595,Cirrostratus/Cirrus
+-0.5983,0.6172,0.3847,Stratocumulus/Altostratus
+-0.1963,-0.8325,-0.4325,Clear sky
+-0.3414,-0.6263,-0.2856,Clear sky
+-0.1678,0.3228,-0.5731,Altocumulus/Cirrocumulus
+0.0793,0.5749,-0.143,Stratocumulus/Altostratus
+-0.2102,-0.6023,0.167,Clear sky
+0.0166,0.2284,-0.7049,Altocumulus/Cirrocumulus
+-0.6685,-0.4996,0.2565,Clear sky
+-0.6976,-0.3143,0.138,Cirrostratus/Cirrus
+-0.6374,0.478,0.3874,Cumulus
+-0.3192,0.5215,0.2397,Stratocumulus/Altostratus
+-0.1864,0.217,-0.2751,Altocumulus/Cirrocumulus
+-0.4349,0.2979,0.0184,Cumulus
+-0.1602,-0.8266,0.3526,Clear sky
+0.3228,0.04,-0.4474,Stratocumulus/Altostratus
+0.5389,-0.112,-0.0395,Cumulonimbus/Nimbostratus
+0.3346,-0.5196,0.3446,Stratus
+0.3206,0.2379,-0.4185,Stratocumulus/Altostratus
+0.1516,-0.2015,-0.4632,Cirrostratus/Cirrus
+0.494,0.1538,-0.5037,Stratocumulus/Altostratus
+0.1319,-0.3251,-0.2909,Cirrostratus/Cirrus
+-0.6669,0.3896,0.3226,Stratocumulus/Altostratus
+0.355,0.295,-0.2721,Stratocumulus/Altostratus
+0.7299,0.0385,-0.1547,Stratocumulus/Altostratus
+-0.4429,-0.5726,0.0227,Cirrostratus/Cirrus
+-0.4635,-0.5391,0.0942,Clear sky
+0.3766,0.3619,-0.2912,Stratocumulus/Altostratus
+-0.0045,0.4796,0.6792,Stratocumulus/Altostratus
+-0.2821,0.564,0.0961,Stratocumulus/Altostratus
+-0.06,-0.1536,-0.3825,Cirrostratus/Cirrus
+-0.5044,-0.7861,0.1242,Clear sky
+0.0787,0.381,0.0073,Stratocumulus/Altostratus
+-0.527,-0.1229,0.018,Cumulus
+-0.5481,-0.7306,0.2279,Clear sky
+-0.666,-0.5431,0.2003,Clear sky
+0.7541,0.0861,0.1954,Stratus
+0.1689,0.3662,-0.4294,Stratocumulus/Altostratus
+-0.4826,-0.2731,-0.0455,Cirrostratus/Cirrus
+-0.557,-0.5633,0.3859,Clear sky
+0.4016,0.0864,0.3944,Stratus
+1.0,0.0046,-0.0005,Cumulonimbus/Nimbostratus
+0.5092,-0.1978,0.6614,Stratus
+0.0234,0.0053,-0.3042,Cirrostratus/Cirrus
+-0.4538,0.1303,-0.0654,Cirrostratus/Cirrus
+-0.5392,-0.5538,0.1468,Clear sky
+-0.344,-0.1545,-0.6133,Cirrostratus/Cirrus
+0.3532,0.1483,-0.371,Stratocumulus/Altostratus
+-0.3298,0.582,0.4355,Stratocumulus/Altostratus
+-0.3814,-0.5042,-0.1283,Cirrostratus/Cirrus
+-0.052,-0.3645,-0.4858,Cirrostratus/Cirrus
+-0.367,-0.3077,-0.2829,Cirrostratus/Cirrus
+-0.3675,0.5615,0.2156,Stratocumulus/Altostratus
+-0.2183,-0.0752,-0.604,Cirrostratus/Cirrus
+-0.2804,0.5901,-0.0351,Stratocumulus/Altostratus
+-0.5522,0.1963,-0.0847,Cumulus
+0.8237,0.0547,0.3162,Stratus
+-0.3399,-0.062,-0.4146,Cirrostratus/Cirrus
+0.6119,-0.0554,0.5939,Stratus
+0.6571,0.2442,-0.3228,Stratocumulus/Altostratus
+0.2164,0.5358,0.3228,Stratocumulus/Altostratus
+0.7054,-0.4277,0.4462,Stratus
+-0.4309,0.4545,0.0992,Stratocumulus/Altostratus
+-0.3971,-0.5879,0.0024,Clear sky
+0.5602,0.1321,0.2348,Stratocumulus/Altostratus
+0.6575,-0.0244,-0.0114,Stratus
+0.2341,-0.0019,-0.6565,Altocumulus/Cirrocumulus
+-0.6325,-0.4563,0.4452,Clear sky
+0.177,0.0899,-0.7919,Altocumulus/Cirrocumulus
+0.8141,-0.3236,0.1339,Stratus
+-0.2405,0.568,0.3531,Stratocumulus/Altostratus
+-0.3073,-0.209,-0.3643,Cirrostratus/Cirrus
+0.486,-0.0944,-0.0802,Stratocumulus/Altostratus
+0.1015,0.5464,0.329,Stratocumulus/Altostratus
+0.0033,-0.1884,-0.6641,Cirrostratus/Cirrus
+-0.4366,0.468,-0.0527,Stratocumulus/Altostratus
+-0.6048,0.3074,0.2386,Cumulus
+-0.3145,0.4312,-0.132,Stratocumulus/Altostratus
+0.4997,-0.0949,-0.7478,Stratocumulus/Altostratus
+0.675,-0.3455,0.593,Stratus
+-0.1783,0.4017,-0.1031,Stratocumulus/Altostratus
+0.6907,-0.0841,0.4445,Stratus
+0.069,-0.2939,-0.859,Altocumulus/Cirrocumulus
+-0.6665,-0.0075,0.3698,Cirrostratus/Cirrus
+-0.5866,0.107,0.3408,Cumulus
+-0.7074,0.1413,0.2508,Cumulus
+-0.0813,-0.2553,0.3025,Cirrostratus/Cirrus
+0.9522,-0.36,0.0464,Cumulonimbus/Nimbostratus
+0.6849,-0.1053,0.2287,Stratus
+0.8766,-0.1682,0.1459,Cumulonimbus/Nimbostratus
+-0.5633,0.4907,0.2288,Stratocumulus/Altostratus
+0.3036,-0.0299,-1.0,Altocumulus/Cirrocumulus
+-0.0375,-0.2704,-0.5023,Cirrostratus/Cirrus
+0.5016,-0.2674,0.6911,Stratus
+-0.4169,-0.4354,-0.0404,Clear sky
+-0.0942,0.6531,0.4908,Stratocumulus/Altostratus
+0.0589,0.4798,-0.2028,Stratocumulus/Altostratus
+-0.305,-0.8369,-0.1632,Clear sky
+0.7807,-0.1385,0.4127,Stratus
+0.2021,0.2604,-0.3752,Stratocumulus/Altostratus
+-0.4708,0.0878,-0.3008,Stratocumulus/Altostratus
+-0.066,-0.6626,-0.2058,Cirrostratus/Cirrus
+-0.143,0.7341,0.2243,Stratocumulus/Altostratus
+-0.3624,0.4206,-0.0183,Cirrostratus/Cirrus
+0.4435,0.2441,-0.2094,Stratocumulus/Altostratus
+-0.5985,-0.5376,0.3986,Cirrostratus/Cirrus
+0.7581,-0.4492,0.2635,Cumulonimbus/Nimbostratus
+-0.1889,0.2793,-0.1874,Stratocumulus/Altostratus
+0.767,-0.058,-0.0923,Stratocumulus/Altostratus
+-0.446,-0.566,-0.1373,Clear sky
+-0.3741,0.547,0.333,Stratocumulus/Altostratus
+0.3292,-0.151,0.2887,Stratocumulus/Altostratus
+-0.4595,0.0757,-0.1377,Cirrostratus/Cirrus
+-0.4604,-0.7402,0.1966,Clear sky
+-0.5824,-0.0332,0.0063,Cumulus
+0.7643,-0.1411,0.0531,Stratocumulus/Altostratus
+-0.5334,-0.3614,0.1251,Clear sky
+-0.3444,-0.9161,0.0977,Clear sky
+0.6708,0.2971,0.1877,Stratus
+-0.0757,-0.3861,-0.241,Cirrostratus/Cirrus
+-0.4642,0.5546,0.3429,Stratocumulus/Altostratus
+-0.4819,0.0035,0.0005,Cumulus
+-0.0117,0.3165,-0.1547,Stratocumulus/Altostratus
+0.308,0.2935,-0.1681,Stratocumulus/Altostratus
+0.1143,-0.0941,-0.8937,Altocumulus/Cirrocumulus
+-0.234,0.0321,-0.5526,Cirrostratus/Cirrus
+-0.4982,-0.2266,0.0181,Cumulus
+0.2371,-0.3245,-0.3021,Cirrostratus/Cirrus
+-0.3724,0.5162,0.5339,Stratocumulus/Altostratus
+-0.3251,0.6847,0.1076,Stratocumulus/Altostratus
+-0.2814,-0.8748,0.0682,Clear sky
+0.9265,0.0028,0.044,Cumulonimbus/Nimbostratus
+0.2878,0.0974,-0.9265,Altocumulus/Cirrocumulus
+-0.2618,-0.1578,-0.6336,Cirrostratus/Cirrus
+-0.3866,0.6009,0.4301,Stratocumulus/Altostratus
+0.3583,0.2418,-0.3498,Stratocumulus/Altostratus
+-0.3394,-0.1042,0.2101,Cirrostratus/Cirrus
+0.6408,-0.5317,0.7046,Stratus
+0.6583,-0.3701,-0.5194,Altocumulus/Cirrocumulus
+-0.1978,0.5765,0.0898,Stratocumulus/Altostratus
+0.1741,0.1096,-0.6817,Cirrostratus/Cirrus
+-0.3241,0.5547,0.1064,Stratocumulus/Altostratus
+-0.4057,0.273,-0.3619,Stratocumulus/Altostratus
+0.7827,0.0431,-0.0489,Stratus
+0.5014,0.3031,-0.1233,Stratocumulus/Altostratus
+-0.4121,-0.7967,-0.0054,Clear sky
+-0.0362,-0.6677,0.1647,Cirrostratus/Cirrus
+-0.446,-0.0073,-0.1856,Cirrostratus/Cirrus
+-0.1911,0.3697,-0.3765,Stratocumulus/Altostratus
+-0.0654,0.1544,-0.5814,Altocumulus/Cirrocumulus
+0.0711,0.4948,0.0493,Stratocumulus/Altostratus
+0.2329,-0.2218,0.2577,Stratus
+0.9576,-0.2974,0.087,Cumulonimbus/Nimbostratus
+-0.2786,0.5023,0.1224,Stratocumulus/Altostratus
+0.5802,0.3229,0.0371,Stratus
+-0.3131,0.6064,0.0272,Stratocumulus/Altostratus
+-0.1619,0.5544,0.5848,Stratocumulus/Altostratus
+0.7519,-0.3492,-0.2468,Cumulonimbus/Nimbostratus
+0.6969,-0.6309,0.5353,Stratus
+-0.4757,-0.6063,0.1292,Clear sky
+-0.1296,-0.46,-0.2646,Cirrostratus/Cirrus
+-0.5833,0.4105,0.2152,Cumulus
+-0.3559,-0.6753,-0.1346,Clear sky
+-0.2222,0.5723,-0.0457,Stratocumulus/Altostratus
+0.593,-0.2636,0.5669,Stratus
+-0.5567,0.0459,0.0937,Cumulus
+-0.2391,-0.1423,-0.1069,Cirrostratus/Cirrus
+0.4478,0.1312,-0.4685,Stratocumulus/Altostratus
+-0.6162,0.3403,-0.0803,Stratocumulus/Altostratus
+0.227,0.3789,-0.0261,Stratocumulus/Altostratus
+0.8234,-0.4932,0.0568,Cumulonimbus/Nimbostratus
+-0.297,-0.8827,0.1156,Clear sky
+-0.3393,-0.2298,-0.369,Cirrostratus/Cirrus
+-0.6028,-0.4622,0.5043,Clear sky
+-0.684,0.0064,0.2801,Cumulus
+-0.3094,-0.6953,-0.0604,Clear sky
+0.2217,-0.8249,0.0399,Clear sky
+0.7278,-0.1144,0.3421,Stratocumulus/Altostratus
+0.0777,0.5201,-0.144,Stratocumulus/Altostratus
+0.4906,0.2651,-0.5036,Stratocumulus/Altostratus
+0.9151,-0.1842,0.0738,Stratus
+-0.4032,0.6139,0.3525,Stratocumulus/Altostratus
+0.4465,0.3457,-0.0406,Stratocumulus/Altostratus
+-0.2771,0.4128,-0.2345,Stratocumulus/Altostratus
+0.6341,-0.2038,-0.5984,Stratocumulus/Altostratus
+-0.464,0.5464,0.0254,Stratocumulus/Altostratus
+0.5106,0.291,0.0286,Stratocumulus/Altostratus
+0.6311,0.0856,-0.0773,Stratus
+-0.4938,0.3917,0.1465,Cumulus
+-0.5193,-0.1724,0.09,Cumulus
+0.1236,0.4692,0.1377,Stratocumulus/Altostratus
+-0.3908,0.5214,0.2717,Stratocumulus/Altostratus
+0.4819,0.2476,0.3403,Stratus
+-0.1399,-0.5916,-0.5205,Cirrostratus/Cirrus
+0.0451,-0.0612,-0.083,Cirrostratus/Cirrus
+-0.4169,0.6742,0.3723,Stratocumulus/Altostratus
+-0.5217,0.598,0.1619,Stratocumulus/Altostratus
+-0.0856,0.6343,0.6551,Stratocumulus/Altostratus
+0.4877,-0.0292,0.1469,Stratus
+0.2031,0.4376,0.4903,Stratocumulus/Altostratus
+-0.3663,0.086,-0.1584,Cumulus
+0.5232,-0.0339,0.4456,Stratus
+0.4583,0.1746,0.2926,Stratus
+0.0237,-0.7242,0.3068,Clear sky
+0.0375,0.311,-0.2527,Stratocumulus/Altostratus
+0.0921,0.0301,-0.1623,Cirrostratus/Cirrus
+-0.3219,0.3285,-0.3486,Cirrostratus/Cirrus
+0.7735,-0.29,0.3975,Stratus
+-0.5635,-0.5173,0.3733,Clear sky
+0.7387,-0.4827,0.2,Cumulonimbus/Nimbostratus
+-0.3951,-0.8499,-0.071,Clear sky
+0.3014,-0.177,-0.7572,Altocumulus/Cirrocumulus
+-0.2118,0.2111,-0.2767,Cirrostratus/Cirrus
+-0.7495,0.1919,0.42,Cumulus
+-0.3937,0.6323,0.0869,Stratocumulus/Altostratus
+-0.3517,-0.8039,-0.1708,Clear sky
+0.5045,0.2459,-0.1791,Stratocumulus/Altostratus
+0.2965,-0.1967,-0.7035,Altocumulus/Cirrocumulus
+0.7453,-0.3943,0.1303,Cumulonimbus/Nimbostratus
+0.5496,0.3375,-0.1593,Stratocumulus/Altostratus
+-0.2664,-0.7813,-0.1515,Clear sky
+-0.1287,-0.1564,-0.538,Cirrostratus/Cirrus
+0.1702,0.0277,-0.9536,Altocumulus/Cirrocumulus
+-0.5073,-0.3417,0.0495,Clear sky
+0.1576,0.0863,-0.7105,Stratocumulus/Altostratus
+-0.2402,0.3525,-0.4416,Stratocumulus/Altostratus
+-0.3616,0.5674,-0.0548,Stratocumulus/Altostratus
+-0.5054,-0.3655,-0.1792,Clear sky
+-0.4089,-0.7969,0.0249,Clear sky
+-0.0563,-0.3248,0.1504,Cirrostratus/Cirrus
+0.5473,0.2591,-0.2184,Stratocumulus/Altostratus
+-0.0764,0.4311,0.1324,Stratocumulus/Altostratus
+0.6042,-0.1376,-0.0807,Stratocumulus/Altostratus
+-0.4889,-0.6642,0.1168,Clear sky
+-0.6161,0.45,0.4607,Stratocumulus/Altostratus
+-0.3777,0.5032,-0.0487,Stratocumulus/Altostratus
+-0.1029,0.2512,-0.5451,Altocumulus/Cirrocumulus
+0.2129,-0.0692,0.7465,Stratus
+-0.3247,-0.6734,0.2296,Clear sky
+-0.1954,0.0902,-0.5486,Cumulus
+-0.4229,0.5941,0.4117,Stratocumulus/Altostratus
+-0.526,0.594,0.1543,Stratocumulus/Altostratus
+0.1368,0.0777,-0.8113,Altocumulus/Cirrocumulus
+-0.0857,0.4367,0.1965,Stratocumulus/Altostratus
+-0.5374,-0.3867,0.1889,Cumulus
+0.6679,0.055,0.0632,Stratocumulus/Altostratus
+0.533,0.2394,0.453,Stratus
+0.3823,-0.0121,0.744,Stratus
+-0.5395,0.1937,0.0889,Cumulus
+-0.4955,0.3614,0.0379,Stratocumulus/Altostratus
+-0.4189,-0.6658,0.1454,Clear sky
+0.6069,0.1043,-0.1394,Stratocumulus/Altostratus
+-0.1301,0.2962,-0.6712,Cirrostratus/Cirrus
+-0.4701,0.3391,0.2116,Stratocumulus/Altostratus
+-0.6754,-0.3691,-0.0372,Clear sky
+-0.3393,0.6582,0.3537,Stratocumulus/Altostratus
+0.9185,0.0256,0.1454,Stratus
+-0.2115,0.4808,-0.2604,Stratocumulus/Altostratus
+-0.2656,0.6493,0.0603,Stratocumulus/Altostratus
+-0.2061,0.6754,0.2969,Stratocumulus/Altostratus
+0.771,-0.084,0.0116,Stratus
+-0.0045,-0.64,-0.2623,Cirrostratus/Cirrus
+-0.5587,0.2924,-0.0597,Cumulus
+0.3714,0.2946,-0.3786,Stratocumulus/Altostratus
+-0.187,0.5379,0.3579,Stratocumulus/Altostratus
+0.8372,-0.2189,0.3609,Stratus
+0.5371,0.2574,0.0977,Stratocumulus/Altostratus
+-0.639,-0.5866,0.3343,Clear sky
+-0.6537,-0.2857,0.3228,Clear sky
+-0.0291,0.5331,0.5636,Stratocumulus/Altostratus
+-0.3746,0.5427,0.2121,Stratocumulus/Altostratus
+0.0001,-0.3286,-0.1448,Cirrostratus/Cirrus
+-0.7691,0.1546,0.323,Cumulus
+0.4269,0.1565,0.6483,Stratus
+-0.241,-0.585,-0.4625,Cirrostratus/Cirrus
+0.8325,-0.1107,-0.0661,Stratus
+0.3725,-0.1141,-0.7961,Cirrostratus/Cirrus
+-0.0867,0.5505,-0.0874,Stratocumulus/Altostratus
+-0.177,-0.4811,0.2248,Cirrostratus/Cirrus
+-0.4353,0.2572,0.0869,Cumulus
+-0.2496,0.2206,-0.1402,Cirrostratus/Cirrus
+0.8655,0.0625,0.0909,Stratus
+-0.0007,0.5958,-0.0579,Stratocumulus/Altostratus
+0.7117,-0.4473,0.4687,Stratus
+-0.5064,-0.7118,0.1788,Clear sky
+0.5931,0.1693,-0.0235,Stratus
+0.2336,0.3175,0.1039,Stratocumulus/Altostratus
+-0.1843,0.7618,0.144,Stratocumulus/Altostratus
+0.0497,0.3818,-0.1055,Stratocumulus/Altostratus
+-0.1959,0.3613,-0.4537,Stratocumulus/Altostratus
+-0.6107,-0.3912,0.3946,Clear sky
+-0.5412,0.2977,0.0892,Cumulus
+0.6159,-0.1847,0.1692,Stratus
+-0.5677,-0.6659,0.2348,Clear sky
+-0.717,-0.0544,0.1355,Cumulus
+0.7652,-0.1925,0.4356,Stratus
+-0.4922,-0.5359,0.0699,Clear sky
+-0.4885,-0.6638,-0.0461,Clear sky
+-0.5112,-0.213,-0.0083,Cirrostratus/Cirrus
+-0.375,0.5857,0.1099,Stratocumulus/Altostratus
+0.2757,0.1014,0.2035,Stratocumulus/Altostratus
+-0.2958,0.4861,-0.0412,Stratocumulus/Altostratus
+0.7255,-0.0725,0.0966,Stratus
+0.1901,0.2387,-0.567,Stratocumulus/Altostratus
+-0.3709,0.333,-0.2767,Cirrostratus/Cirrus
+0.517,0.1914,-0.3075,Stratocumulus/Altostratus
+-0.3628,0.7153,0.2941,Stratocumulus/Altostratus
+0.6417,-0.3694,0.2814,Stratus
+0.6162,0.1509,0.107,Stratocumulus/Altostratus
+-0.378,-0.0384,-0.3486,Cirrostratus/Cirrus
+-0.2121,-0.1485,-0.0635,Cirrostratus/Cirrus
+-0.126,-0.5176,-0.0913,Clear sky
+0.2073,0.1047,-0.8569,Stratocumulus/Altostratus
+-0.4184,-0.7484,0.0085,Clear sky
+0.5111,0.4063,-0.1017,Stratocumulus/Altostratus
+-0.3933,-0.7439,-0.0052,Clear sky
+0.188,0.3409,-0.4219,Stratocumulus/Altostratus
+0.138,0.345,-0.5515,Stratocumulus/Altostratus
+-0.4937,0.6502,0.4698,Stratocumulus/Altostratus
+0.6241,-0.2371,0.7247,Stratus
+-0.2216,0.195,-0.3877,Stratocumulus/Altostratus
+0.4344,0.1561,-0.2748,Stratocumulus/Altostratus
+-0.6844,0.1039,-0.0689,Cumulus
+-0.3432,0.3491,0.1342,Stratocumulus/Altostratus
+0.7029,-0.3229,0.5235,Stratus
+0.0865,-0.6899,-0.2734,Cirrostratus/Cirrus
+0.2347,0.1957,0.0754,Stratus
+0.7873,-0.15,-0.3864,Cumulonimbus/Nimbostratus
+-0.1008,0.478,-0.3298,Stratocumulus/Altostratus
+0.3802,0.1585,-0.0525,Stratocumulus/Altostratus
+0.0627,0.3566,-0.3434,Stratocumulus/Altostratus
+0.6492,-0.1914,-0.0243,Stratus
+0.4466,0.0214,-0.3707,Stratocumulus/Altostratus
+-0.1793,0.153,-0.4461,Cirrostratus/Cirrus
+-0.1475,0.3389,0.0041,Stratocumulus/Altostratus
+-0.0654,-0.4689,-0.0306,Cirrostratus/Cirrus
+0.0345,-0.0929,-0.3236,Cirrostratus/Cirrus
+-0.6825,0.2881,0.1235,Cumulus
+0.7132,0.0245,0.1872,Stratus
+-0.0436,0.7814,0.3243,Stratocumulus/Altostratus
+-0.1512,0.3732,-0.3279,Stratocumulus/Altostratus
+-0.1959,-0.2655,-0.2155,Cirrostratus/Cirrus
+-0.2006,-0.1702,-0.4347,Cirrostratus/Cirrus
+0.1012,0.3489,-0.0909,Stratocumulus/Altostratus
+0.3574,0.1711,-0.1335,Stratocumulus/Altostratus
+0.8091,-0.1155,0.0537,Stratus
+0.8087,-0.3314,0.292,Stratus
+-0.2857,0.0837,-0.2189,Cirrostratus/Cirrus
+0.6704,0.138,0.3918,Stratus
+0.0591,0.5321,-0.154,Stratocumulus/Altostratus
+-0.1516,0.5321,0.0581,Stratocumulus/Altostratus
+0.104,-0.0349,-0.8793,Altocumulus/Cirrocumulus
+0.6295,0.0026,-0.12,Stratus
+0.5648,-0.2074,0.5916,Stratus
+-0.31,0.7044,0.2798,Stratocumulus/Altostratus
+0.8936,0.0911,0.0026,Cumulonimbus/Nimbostratus
+-0.3362,0.1764,-0.4938,Cirrostratus/Cirrus
+-0.5659,0.262,0.0493,Cirrostratus/Cirrus
+-0.4649,0.1957,-0.2138,Cirrostratus/Cirrus
+0.6298,-0.6455,0.6982,Stratus
+-0.2886,-0.6112,-0.014,Clear sky
+-0.5345,0.0963,-0.0499,Cirrostratus/Cirrus
+-0.3909,-0.0896,-0.0057,Cirrostratus/Cirrus
+-0.2122,-0.4861,-0.4227,Cirrostratus/Cirrus
+0.0476,0.7138,0.1888,Stratocumulus/Altostratus
+-0.6172,0.2465,0.2704,Cumulus
+-0.4839,0.2377,-0.0131,Stratocumulus/Altostratus
+0.9934,-0.2128,0.1187,Cumulonimbus/Nimbostratus
+-0.2559,-0.4767,-0.3374,Cirrostratus/Cirrus
+-0.2713,-0.1793,0.1836,Cirrostratus/Cirrus
+-0.6345,-0.5407,0.2334,Clear sky
+-0.184,0.1153,-0.4396,Cumulus
+-0.1832,-0.1054,-0.7405,Altocumulus/Cirrocumulus
+-0.3484,0.5093,0.0867,Stratocumulus/Altostratus
+0.2344,0.2994,-0.0074,Stratocumulus/Altostratus
+0.1469,0.5539,0.3438,Stratocumulus/Altostratus
+-0.7131,0.3009,0.2945,Cumulus
+0.6904,-0.4809,0.4978,Stratus
+-0.5624,-0.1515,0.0528,Cumulus
+0.0139,0.5389,-0.2069,Stratocumulus/Altostratus
+0.9834,-0.1349,0.1632,Cumulonimbus/Nimbostratus
+-0.0868,0.428,-0.0432,Stratocumulus/Altostratus
+-0.4766,0.5754,0.2402,Stratocumulus/Altostratus
+-0.339,-0.6525,0.0503,Clear sky
+0.0482,0.0847,-0.946,Altocumulus/Cirrocumulus
+0.6657,-0.5279,0.6806,Stratus
+0.2085,0.0152,-0.436,Cirrostratus/Cirrus
+-0.3065,-0.6864,-0.0639,Cirrostratus/Cirrus
+-0.5162,-0.4015,0.0968,Clear sky
+0.8324,-0.4468,0.1432,Stratus
+0.487,-0.2744,0.3523,Stratus
+-0.2596,0.3878,-0.3435,Stratocumulus/Altostratus
+-0.7423,0.3878,0.2155,Cumulus
+-0.3362,0.6648,0.4433,Stratocumulus/Altostratus
+-0.5145,0.2349,-0.0764,Cumulus
+-0.0039,0.4432,0.4545,Stratocumulus/Altostratus
+-0.278,-0.0436,-0.3164,Cirrostratus/Cirrus
+-0.0546,0.0025,-0.3888,Cirrostratus/Cirrus
+-0.1515,0.374,-0.134,Stratocumulus/Altostratus
+0.3864,0.3121,0.1407,Stratocumulus/Altostratus
+0.9298,-0.3391,0.0644,Cumulonimbus/Nimbostratus
+0.7788,-0.2523,0.4636,Stratus
+0.7726,-0.1133,-0.2969,Stratus
+-0.5187,-0.5531,0.051,Clear sky
+0.4329,0.0419,0.4873,Stratocumulus/Altostratus
+-0.6809,0.2801,0.2087,Cumulus
+-0.4747,0.5795,0.1288,Stratocumulus/Altostratus
+0.1665,0.1774,-0.6227,Altocumulus/Cirrocumulus
+0.5562,-0.1462,0.3763,Stratus
+-0.2103,-0.4818,-0.0552,Cirrostratus/Cirrus
+0.7001,0.1012,0.5087,Stratus
+0.6538,-0.0426,0.0397,Cumulonimbus/Nimbostratus
+0.3621,0.1847,-0.0846,Stratocumulus/Altostratus
+-0.2836,0.407,-0.1441,Cirrostratus/Cirrus
+-0.1674,0.2466,-0.5321,Cirrostratus/Cirrus
+-0.1601,-0.1066,-0.7639,Altocumulus/Cirrocumulus
+0.5711,0.0109,-0.0598,Stratocumulus/Altostratus
+-0.07,-0.7388,-0.1338,Clear sky
+-0.1023,-0.5976,-0.0787,Cirrostratus/Cirrus
+-0.1084,-0.5134,-0.1983,Cirrostratus/Cirrus
+-0.4933,-0.5625,0.0304,Clear sky
+0.6943,0.0229,0.3171,Stratus
+0.1785,0.4487,0.002,Stratocumulus/Altostratus
+0.7532,-0.1242,0.0149,Stratus
+-0.1604,0.6587,0.3819,Stratocumulus/Altostratus
+-0.5893,-0.3895,0.1398,Clear sky
+0.2092,0.0742,-0.9243,Altocumulus/Cirrocumulus
+0.4472,-0.0706,0.2144,Stratus
+-0.5126,0.143,-0.034,Cumulus
+-0.7057,0.1959,0.1043,Cumulus
+0.189,0.4087,-0.3895,Stratocumulus/Altostratus
+-0.584,0.5151,0.2996,Stratocumulus/Altostratus
+-0.4978,0.2744,-0.0686,Stratocumulus/Altostratus
+-0.0928,-0.1516,-0.2086,Cirrostratus/Cirrus
+-0.333,0.5567,-0.0033,Stratocumulus/Altostratus
+-0.3042,-0.1892,-0.6115,Cirrostratus/Cirrus
+-0.6058,-0.3578,0.4525,Clear sky
+-0.1775,0.2666,-0.4366,Stratocumulus/Altostratus
+-0.5191,0.3805,0.2522,Stratocumulus/Altostratus
+0.8515,-0.1778,0.125,Stratus
+0.3181,0.039,-0.9275,Altocumulus/Cirrocumulus
+-0.6302,0.0898,-0.0344,Stratocumulus/Altostratus
+0.3776,0.2996,0.5453,Stratus
+0.3241,0.014,-0.4525,Stratocumulus/Altostratus
+0.4531,0.3285,0.0898,Stratocumulus/Altostratus
+0.2279,0.5335,0.5871,Stratocumulus/Altostratus
+-0.0683,0.39,-0.3882,Altocumulus/Cirrocumulus
+-0.5449,-0.2827,0.3237,Clear sky
+-0.6578,-0.4454,-0.0481,Clear sky
+0.8335,-0.1792,0.2202,Stratus
+-0.4742,-0.4223,-0.0239,Clear sky
+-0.2921,-0.5151,-0.2352,Clear sky
+0.6619,-0.5886,0.6166,Stratus
+0.5841,0.1118,0.0936,Stratus
+0.96,0.0704,-0.2559,Cumulonimbus/Nimbostratus
+-0.618,-0.4688,0.2427,Clear sky
+-0.5655,-0.3645,0.2411,Clear sky
+0.2535,0.3828,0.3436,Stratocumulus/Altostratus
+0.8086,-0.1329,0.3964,Stratus
+0.5049,0.2771,0.453,Stratus
+0.8021,-0.0243,-0.1062,Stratus
+-0.3173,0.555,0.0662,Stratocumulus/Altostratus
+-0.5131,0.6488,0.4918,Stratocumulus/Altostratus
+-0.3131,-0.4977,0.2002,Cirrostratus/Cirrus
+0.6506,0.1526,0.2958,Stratus
+0.1574,-0.2066,-0.6989,Altocumulus/Cirrocumulus
+0.6723,0.2029,0.3674,Stratus
+-0.2466,-0.7582,0.033,Clear sky
+-0.4733,-0.5253,0.0774,Clear sky
+-0.3375,-0.7607,0.1512,Cirrostratus/Cirrus
+-0.5263,0.4724,0.0217,Stratocumulus/Altostratus
+0.0699,-0.3173,-0.0041,Cirrostratus/Cirrus
+-0.2299,-0.1759,-0.5566,Cirrostratus/Cirrus
+-0.5965,-0.3425,-0.0787,Cumulus
+-0.4014,0.6016,0.2393,Stratocumulus/Altostratus
+-0.0561,0.3282,-0.3368,Stratocumulus/Altostratus
+0.5222,0.3239,0.0464,Stratocumulus/Altostratus
+0.4445,0.1508,0.6149,Stratus
+-0.5976,0.3177,0.017,Stratocumulus/Altostratus
+-0.2126,0.042,-0.2969,Cirrostratus/Cirrus
+0.4301,0.1515,0.6423,Stratocumulus/Altostratus
+-0.4063,-0.722,0.0473,Clear sky
+0.9169,-0.0997,0.0192,Cumulonimbus/Nimbostratus
+-0.0696,0.2551,-0.4142,Stratocumulus/Altostratus
+0.9086,-0.3341,0.0421,Cumulonimbus/Nimbostratus
+0.7412,-0.1546,0.3395,Stratus
+0.5383,0.2209,-0.2181,Stratocumulus/Altostratus
+-0.1738,0.6111,0.0445,Stratocumulus/Altostratus
+0.7496,-0.1338,0.359,Stratus
+0.1758,-0.0148,-0.8461,Stratocumulus/Altostratus
+0.6036,0.0024,0.5585,Stratus
+-0.3116,0.4581,-0.3038,Stratocumulus/Altostratus
+-0.1962,0.2163,-0.2591,Cirrostratus/Cirrus
+0.5885,0.0408,-0.2709,Stratocumulus/Altostratus
+-0.4934,0.6907,0.7905,Stratocumulus/Altostratus
+-0.4317,-0.3936,-0.391,Cirrostratus/Cirrus
+-0.2321,0.5746,0.1703,Stratocumulus/Altostratus
+-0.0174,-0.4738,-0.2572,Cirrostratus/Cirrus

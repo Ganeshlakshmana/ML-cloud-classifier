@@ -2,188 +2,257 @@
  "name": "SkyOps router (trust-aware cloud alerts)",
  "nodes": [
   {
+   "id": "822fd26b-0282-4701-a2ae-edc4ef284f46",
+   "name": "Sky frame in",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.3,
+   "position": [
+    0,
+    192
+   ],
    "parameters": {
     "httpMethod": "POST",
     "path": "skyops-frame",
-    "responseMode": "responseNode",
-    "options": {}
+    "responseMode": "responseNode"
    },
-   "name": "Sky frame in",
-   "type": "n8n-nodes-base.webhook",
-   "typeVersion": 2,
-   "position": [
-    0,
-    300
-   ],
-   "webhookId": "skyops-frame"
+   "webhookId": "ef278979-3a29-4f7b-b2b3-266b4b318778"
   },
   {
-   "parameters": {
-    "jsCode": "// SkyOps trust router: the model's measured reliability decides what happens next.\n// Out-of-fold evidence (1,381 skies): conf >= 0.6 -> 96.7 % correct; conf < 0.6 -> 36.7 % wrong.\nconst TRUST = 0.6, RETRAIN_EVERY = 5;\nconst IMPACT = {\n  \"Clear sky\":                 [\"high, stable\", 0, \"no action - maximum yield expected\"],\n  \"Cumulonimbus/Nimbostratus\": [\"very low, storm\", 3, \"storm protocol: curtail, protect equipment, lightning watch\"],\n  \"Cumulus\":                   [\"high but broken\", 3, \"fast ramps (up to +/-50% in minutes): pre-charge battery, enable ramp-rate control\"],\n  \"Stratocumulus/Altostratus\": [\"reduced, variable\", 2, \"lower the intraday forecast, keep spinning reserve\"],\n  \"Stratus\":                   [\"low, flat (diffuse)\", 1, \"re-forecast lower; low variability - good window for maintenance\"],\n  \"Cirrostratus/Cirrus\":       [\"slightly reduced\", 1, \"thin high cloud: small diffuse loss, watch for thickening\"],\n  \"Altocumulus/Cirrocumulus\":  [\"moderate, patchy\", 2, \"patchy shading: moderate ramps, keep battery headroom\"],\n};\nconst f = $json.body ?? $json;\nconst [pv, risk, action] = IMPACT[f.pred_name] ?? [\"unknown\", 1, \"check manually\"];\nconst trusted = f.conf >= TRUST;\n// debounced: a new regime must be seen in 2 consecutive trusted frames before the operator is alerted\nconst regimeChanged = trusted && f.pred_name !== f.prev_regime && f.pred_name === f.last_trusted;\nconst route = !trusted ? \"review\" : (regimeChanged ? \"alert\" : \"log\");\nconst retrain = (f.labels_since_retrain ?? 0) >= RETRAIN_EVERY;\nconst pct = (x) => (100 * x).toFixed(0) + \"%\";\nconst top = f.top2_names.map((n, i) => `${n} (${pct(f.top2_probs[i])})`).join(\" vs \");\nconst sun = f.sun_az == null ? \"sun hidden\" : `sun at azimuth ${f.sun_az} deg, zenith ${f.sun_zen} deg`;\nconst ctx = `Sky camera frame ${f.id}: model says ${f.pred_name} at ${pct(f.conf)} confidence (${top}). ` +\n            `Cloud cover ${pct(f.cloud_cover)} of the dome, ${sun}. Previous sky regime: ${f.prev_regime ?? \"none\"}.`;\nconst prompt = route === \"alert\"\n  ? `You brief the operator of a 20 MW solar PV plant. ${ctx} Expected PV output: ${pv}; ramp risk ${risk}/3; ` +\n    `standard action: ${action}. Write exactly 2 short sentences: what changed in the sky and what the operator ` +\n    `should do in the next 30 minutes. No preamble.`\n  : `You assist a meteorologist reviewing a sky-camera cloud classifier. ${ctx} The model is unsure (below the 60% ` +\n    `trust threshold, where 37% of its answers are wrong). In at most 3 short bullet points: why these two cloud ` +\n    `types are easy to confuse, and which visual cue in an all-sky image would settle it. No preamble.`;\nreturn [{ json: { ...f, route, route_index: {alert: 0, log: 1, review: 2}[route], trusted, regime_changed: regimeChanged,\n  pv_output: pv, ramp_risk: risk, action, retrain, prompt } }];"
-   },
+   "id": "0885b9d6-9baf-4a6a-99b3-5114fc2684d9",
    "name": "Trust router + solar impact",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    240,
-    300
-   ]
+    224,
+    192
+   ],
+   "parameters": {
+    "jsCode": "// SkyOps trust router: the model's measured reliability decides what happens next.\n// Out-of-fold evidence (1,381 skies): conf >= 0.6 -> 96.7 % correct; conf < 0.6 -> 36.7 % wrong.\nconst TRUST = 0.6, RETRAIN_EVERY = 3;\nconst IMPACT = {\n  \"Clear sky\":                 [\"high, stable\", 0, \"no action - maximum yield expected\"],\n  \"Cumulonimbus/Nimbostratus\": [\"very low, storm\", 3, \"storm protocol: curtail, protect equipment, lightning watch\"],\n  \"Cumulus\":                   [\"high but broken\", 3, \"fast ramps (up to +/-50% in minutes): pre-charge battery, enable ramp-rate control\"],\n  \"Stratocumulus/Altostratus\": [\"reduced, variable\", 2, \"lower the intraday forecast, keep spinning reserve\"],\n  \"Stratus\":                   [\"low, flat (diffuse)\", 1, \"re-forecast lower; low variability - good window for maintenance\"],\n  \"Cirrostratus/Cirrus\":       [\"slightly reduced\", 1, \"thin high cloud: small diffuse loss, watch for thickening\"],\n  \"Altocumulus/Cirrocumulus\":  [\"moderate, patchy\", 2, \"patchy shading: moderate ramps, keep battery headroom\"],\n};\nconst f = $json.body ?? $json;\nconst [pv, risk, action] = IMPACT[f.pred_name] ?? [\"unknown\", 1, \"check manually\"];\nconst trusted = f.conf >= TRUST;\n// debounced: a new regime must be seen in 2 consecutive trusted frames before the operator is alerted\nconst regimeChanged = trusted && f.pred_name !== f.prev_regime && f.pred_name === f.last_trusted;\nconst route = !trusted ? \"review\" : (regimeChanged ? \"alert\" : \"log\");\nconst retrain = (f.labels_since_retrain ?? 0) >= RETRAIN_EVERY;\nconst pct = (x) => (100 * x).toFixed(0) + \"%\";\nconst top = f.top2_names.map((n, i) => `${n} (${pct(f.top2_probs[i])})`).join(\" vs \");\nconst sun = f.sun_az == null ? \"sun hidden\" : `sun at azimuth ${f.sun_az} deg, zenith ${f.sun_zen} deg`;\nconst ctx = `Sky camera frame ${f.id}: model says ${f.pred_name} at ${pct(f.conf)} confidence (${top}). ` +\n            `Cloud cover ${pct(f.cloud_cover)} of the dome, ${sun}. Previous sky regime: ${f.prev_regime ?? \"none\"}.`;\nconst prompt = route === \"alert\"\n  ? `You brief the operator of a 20 MW solar PV plant. ${ctx} Expected PV output: ${pv}; ramp risk ${risk}/3; ` +\n    `standard action: ${action}. Write exactly 2 short sentences: what changed in the sky and what the operator ` +\n    `should do in the next 30 minutes. No preamble.`\n  : `You assist a meteorologist reviewing a sky-camera cloud classifier. ${ctx} The model is unsure (below the 60% ` +\n    `trust threshold, where 37% of its answers are wrong). In at most 3 short bullet points: why these two cloud ` +\n    `types are easy to confuse, and which visual cue in an all-sky image would settle it. No preamble.`;\nreturn [{ json: { ...f, route, route_index: {alert: 0, log: 1, review: 2}[route], trusted, regime_changed: regimeChanged,\n  pv_output: pv, ramp_risk: risk, action, retrain, prompt } }];"
+   }
   },
   {
-   "parameters": {
-    "mode": "expression",
-    "numberOutputs": 3,
-    "output": "={{ $json.route_index }}"
-   },
+   "id": "65810619-3521-4bf5-8dc6-cd8f6d0fae1a",
    "name": "Route by trust",
    "type": "n8n-nodes-base.switch",
    "typeVersion": 3.2,
    "position": [
-    480,
-    300
-   ]
+    448,
+    176
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "outputKey": "alert",
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict"
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.route }}",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          },
+          "rightValue": "alert"
+         }
+        ],
+        "combinator": "and"
+       }
+      },
+      {
+       "outputKey": "log",
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict"
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.route }}",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          },
+          "rightValue": "log"
+         }
+        ],
+        "combinator": "and"
+       }
+      },
+      {
+       "outputKey": "review",
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict"
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.route }}",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          },
+          "rightValue": "review"
+         }
+        ],
+        "combinator": "and"
+       }
+      }
+     ]
+    }
+   }
   },
   {
+   "id": "927a9883-f6b0-4bc6-804e-6d124dc18e6d",
+   "name": "Claude: operator briefing",
+   "type": "@n8n/n8n-nodes-langchain.anthropic",
+   "typeVersion": 1,
+   "position": [
+    720,
+    128
+   ],
    "parameters": {
-    "method": "POST",
-    "url": "https://api.anthropic.com/v1/messages",
-    "authentication": "predefinedCredentialType",
-    "nodeCredentialType": "anthropicApi",
-    "sendHeaders": true,
-    "headerParameters": {
-     "parameters": [
+    "resource": "text",
+    "operation": "message",
+    "modelId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "claude-haiku-5-5"
+    },
+    "messages": {
+     "values": [
       {
-       "name": "anthropic-version",
-       "value": "2023-06-01"
+       "content": "={{ $json.prompt }}",
+       "role": "user"
       }
      ]
     },
-    "sendBody": true,
-    "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 300, messages: [{ role: 'user', content: $json.prompt }] }) }}",
+    "simplify": true,
     "options": {
-     "timeout": 30000
+     "includeMergedResponse": true,
+     "maxTokens": 600
     }
-   },
-   "name": "Claude: operator briefing",
-   "type": "n8n-nodes-base.httpRequest",
-   "typeVersion": 4.2,
-   "position": [
-    740,
-    100
-   ],
-   "notes": "Select your Anthropic credential here (Credential for Anthropic API).",
-   "notesInFlow": true
+   }
   },
   {
-   "parameters": {
-    "jsCode": "const f = $('Trust router + solar impact').item.json;\nconst text = ($json.content ?? []).map(b => b.text ?? \"\").join(\" \").trim();\nreturn [{ json: { id: f.id, route: \"alert\", regime: f.pred_name, pv_output: f.pv_output, ramp_risk: f.ramp_risk,\n  action: f.action, briefing: text, retrain: f.retrain } }];"
-   },
+   "id": "3db71f66-5174-42a9-bd8a-667bb0c82584",
    "name": "Format alert",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    980,
-    100
-   ]
+    1072,
+    128
+   ],
+   "parameters": {
+    "jsCode": "const f = $('Trust router + solar impact').item.json;\nconst text = ($json.merged_response ?? (($json.content ?? []).map(b => b.text ?? '').join(' '))).trim();\nreturn [{ json: { id: f.id, route: 'alert', regime: f.pred_name, pv_output: f.pv_output, ramp_risk: f.ramp_risk, action: f.action, briefing: text, retrain: f.retrain } }];"
+   }
   },
   {
-   "parameters": {
-    "respondWith": "json",
-    "responseBody": "={{ JSON.stringify($json) }}",
-    "options": {}
-   },
+   "id": "28c71c17-e0fa-4d34-9eb1-c0d790cfddd9",
    "name": "Respond alert",
    "type": "n8n-nodes-base.respondToWebhook",
-   "typeVersion": 1.1,
+   "typeVersion": 1.5,
    "position": [
-    1220,
-    100
-   ]
+    1296,
+    128
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}"
+   }
   },
   {
-   "parameters": {
-    "jsCode": "const f = $json;\nreturn [{ json: { id: f.id, route: \"log\", regime: f.pred_name, pv_output: f.pv_output, ramp_risk: f.ramp_risk,\n  retrain: f.retrain } }];"
-   },
+   "id": "19c419b7-d537-4cab-8e9a-76e7ffa09771",
    "name": "Format log",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    740,
-    300
-   ]
+    832,
+    192
+   ],
+   "parameters": {
+    "jsCode": "const f = $json;\nreturn [{ json: { id: f.id, route: 'log', regime: f.pred_name, pv_output: f.pv_output, ramp_risk: f.ramp_risk, retrain: f.retrain } }];"
+   }
   },
   {
-   "parameters": {
-    "respondWith": "json",
-    "responseBody": "={{ JSON.stringify($json) }}",
-    "options": {}
-   },
+   "id": "8743bf66-ffd2-4fbf-b978-2cbfbce6b6f4",
    "name": "Respond log",
    "type": "n8n-nodes-base.respondToWebhook",
-   "typeVersion": 1.1,
+   "typeVersion": 1.5,
    "position": [
-    980,
-    300
-   ]
+    1200,
+    192
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}"
+   }
   },
   {
+   "id": "36288227-2c77-44f2-a984-01ae6a79c591",
+   "name": "Claude: why unsure?",
+   "type": "@n8n/n8n-nodes-langchain.anthropic",
+   "typeVersion": 1,
+   "position": [
+    720,
+    512
+   ],
    "parameters": {
-    "method": "POST",
-    "url": "https://api.anthropic.com/v1/messages",
-    "authentication": "predefinedCredentialType",
-    "nodeCredentialType": "anthropicApi",
-    "sendHeaders": true,
-    "headerParameters": {
-     "parameters": [
+    "resource": "text",
+    "operation": "message",
+    "modelId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "claude-haiku-5-5"
+    },
+    "messages": {
+     "values": [
       {
-       "name": "anthropic-version",
-       "value": "2023-06-01"
+       "content": "={{ $json.prompt }}",
+       "role": "user"
       }
      ]
     },
-    "sendBody": true,
-    "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 300, messages: [{ role: 'user', content: $json.prompt }] }) }}",
+    "simplify": true,
     "options": {
-     "timeout": 30000
+     "includeMergedResponse": true,
+     "maxTokens": 600
     }
-   },
-   "name": "Claude: why unsure?",
-   "type": "n8n-nodes-base.httpRequest",
-   "typeVersion": 4.2,
-   "position": [
-    740,
-    500
-   ],
-   "notes": "Select your Anthropic credential here (Credential for Anthropic API).",
-   "notesInFlow": true
+   }
   },
   {
-   "parameters": {
-    "jsCode": "const f = $('Trust router + solar impact').item.json;\nconst text = ($json.content ?? []).map(b => b.text ?? \"\").join(\" \").trim();\nconst q = new URLSearchParams({ frame_id: f.id, model_guess: f.top2_names[0], alternative: f.top2_names[1] });\nreturn [{ json: { id: f.id, route: \"review\", candidates: f.top2_names, reasoning: text,\n  review_form: `${f.form_url}?${q.toString()}`, retrain: f.retrain } }];"
-   },
+   "id": "7f5b9b8d-ff57-4f2a-83f1-ddcd49a3b482",
    "name": "Format review",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    980,
-    500
-   ]
+    1072,
+    512
+   ],
+   "parameters": {
+    "jsCode": "const f = $('Trust router + solar impact').item.json;\nconst text = ($json.merged_response ?? (($json.content ?? []).map(b => b.text ?? '').join(' '))).trim();\nconst qs = 'frame_id=' + encodeURIComponent(f.id) + '&model_guess=' + encodeURIComponent(f.top2_names[0]);\nreturn [{ json: { id: f.id, route: 'review', candidates: f.top2_names, reasoning: text, review_form: f.form_url + '?' + qs, retrain: f.retrain } }];"
+   }
   },
   {
-   "parameters": {
-    "respondWith": "json",
-    "responseBody": "={{ JSON.stringify($json) }}",
-    "options": {}
-   },
+   "id": "e2e95e77-2b4c-4064-8d5a-69ce045f84af",
    "name": "Respond review",
    "type": "n8n-nodes-base.respondToWebhook",
-   "typeVersion": 1.1,
+   "typeVersion": 1.5,
    "position": [
-    1220,
-    500
-   ]
+    1296,
+    512
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}"
+   }
   }
  ],
  "connections": {
@@ -291,7 +360,7 @@
   }
  },
  "settings": {
-  "executionOrder": "v1"
- },
- "pinData": {}
+  "executionOrder": "v1",
+  "availableInMCP": true
+ }
 }

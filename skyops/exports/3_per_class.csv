@@ -1,0 +1,8 @@
+cloud_class,precision,recall,f1,images
+Clear sky,0.961,0.982,0.971,223
+Cumulonimbus/Nimbostratus,0.925,0.969,0.947,64
+Cumulus,0.883,0.958,0.919,118
+Stratocumulus/Altostratus,0.978,0.925,0.951,491
+Stratus,0.929,0.968,0.948,216
+Cirrostratus/Cirrus,0.97,0.923,0.946,209
+Altocumulus/Cirrocumulus,0.8,0.933,0.862,60

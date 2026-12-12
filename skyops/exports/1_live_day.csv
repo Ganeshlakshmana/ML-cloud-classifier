@@ -1,0 +1,56 @@
+frame,image,predicted,confidence,trusted,n8n_route,pv_output,ramp_risk_0to3,cloud_cover,true_class,model_correct,trust_threshold
+1,img_00695,Stratocumulus/Altostratus,0.9142,True,log,"reduced, variable",2,0.794,Stratocumulus/Altostratus,True,0.6
+2,img_00835,Clear sky,0.9323,True,log,"high, stable",0,0.194,Clear sky,True,0.6
+3,img_00478,Stratus,0.5821,False,review,"low, flat (diffuse)",1,0.742,Stratus,True,0.6
+4,img_00160,Clear sky,0.9265,True,alert,"high, stable",0,0.298,Clear sky,True,0.6
+5,img_01186,Stratocumulus/Altostratus,0.5757,False,review,"reduced, variable",2,0.352,Stratocumulus/Altostratus,True,0.6
+6,img_00614,Altocumulus/Cirrocumulus,0.8991,True,log,"moderate, patchy",2,0.573,Altocumulus/Cirrocumulus,True,0.6
+7,img_01094,Cirrostratus/Cirrus,0.5078,False,review,slightly reduced,1,0.478,Cirrostratus/Cirrus,True,0.6
+8,img_01410,Stratocumulus/Altostratus,0.9348,True,log,"reduced, variable",2,0.626,Stratocumulus/Altostratus,True,0.6
+9,img_00806,Stratus,0.5555,False,review,"low, flat (diffuse)",1,0.835,Stratus,True,0.6
+10,img_01644,Cumulus,0.531,False,review,high but broken,3,0.284,Cumulus,True,0.6
+11,img_01141,Cirrostratus/Cirrus,0.9418,True,log,slightly reduced,1,0.239,Cirrostratus/Cirrus,True,0.6
+12,img_00521,Cumulus,0.5602,False,review,high but broken,3,0.479,Cumulus,True,0.6
+13,img_01412,Stratocumulus/Altostratus,0.4729,False,review,"reduced, variable",2,0.869,Stratocumulus/Altostratus,True,0.6
+14,img_00794,Stratocumulus/Altostratus,0.8948,True,log,"reduced, variable",2,0.829,Stratocumulus/Altostratus,True,0.6
+15,img_01667,Stratocumulus/Altostratus,0.4754,False,review,"reduced, variable",2,0.487,Altocumulus/Cirrocumulus,False,0.6
+16,img_00949,Stratocumulus/Altostratus,0.8795,True,alert,"reduced, variable",2,0.481,Stratocumulus/Altostratus,True,0.6
+17,img_00775,Stratocumulus/Altostratus,0.9203,True,log,"reduced, variable",2,0.619,Stratocumulus/Altostratus,True,0.6
+18,img_01487,Stratocumulus/Altostratus,0.3784,False,review,"reduced, variable",2,0.344,Stratocumulus/Altostratus,True,0.6
+19,img_00953,Cumulonimbus/Nimbostratus,0.7974,True,log,"very low, storm",3,0.756,Cumulonimbus/Nimbostratus,True,0.6
+20,img_01259,Cumulus,0.5485,False,review,high but broken,3,0.117,Cumulus,True,0.6
+21,img_00169,Cumulus,0.931,True,log,high but broken,3,0.337,Cumulus,True,0.6
+22,img_00589,Stratocumulus/Altostratus,0.8557,True,log,"reduced, variable",2,0.55,Stratocumulus/Altostratus,True,0.6
+23,img_01610,Cumulonimbus/Nimbostratus,0.6837,True,log,"very low, storm",3,0.771,Cumulonimbus/Nimbostratus,True,0.6
+24,img_00947,Clear sky,0.9106,True,log,"high, stable",0,0.272,Clear sky,True,0.6
+25,img_01573,Cirrostratus/Cirrus,0.8275,True,log,slightly reduced,1,0.226,Cirrostratus/Cirrus,True,0.6
+26,img_00232,Cumulus,0.5307,False,review,high but broken,3,0.291,Cirrostratus/Cirrus,False,0.6
+27,img_00729,Cirrostratus/Cirrus,0.9407,True,alert,slightly reduced,1,0.273,Cirrostratus/Cirrus,True,0.6
+28,img_00392,Stratocumulus/Altostratus,0.5587,False,review,"reduced, variable",2,0.508,Stratocumulus/Altostratus,True,0.6
+29,img_00046,Stratocumulus/Altostratus,0.8816,True,log,"reduced, variable",2,0.766,Stratocumulus/Altostratus,True,0.6
+30,img_00265,Stratocumulus/Altostratus,0.9082,True,alert,"reduced, variable",2,0.772,Stratocumulus/Altostratus,True,0.6
+31,img_00893,Clear sky,0.9331,True,log,"high, stable",0,0.273,Clear sky,True,0.6
+32,img_01583,Cumulus,0.9476,True,log,high but broken,3,0.308,Cumulus,True,0.6
+33,img_00149,Stratocumulus/Altostratus,0.9008,True,log,"reduced, variable",2,0.564,Stratocumulus/Altostratus,True,0.6
+34,img_01248,Stratocumulus/Altostratus,0.8893,True,log,"reduced, variable",2,0.708,Stratocumulus/Altostratus,True,0.6
+35,img_01499,Cirrostratus/Cirrus,0.6767,True,log,slightly reduced,1,0.242,Clear sky,False,0.6
+36,img_00293,Cumulus,0.4782,False,review,high but broken,3,0.308,Cirrostratus/Cirrus,False,0.6
+37,img_00658,Stratocumulus/Altostratus,0.887,True,log,"reduced, variable",2,0.819,Stratocumulus/Altostratus,True,0.6
+38,img_00783,Altocumulus/Cirrocumulus,0.4935,False,review,"moderate, patchy",2,0.437,Stratocumulus/Altostratus,False,0.6
+39,img_00922,Stratus,0.9204,True,log,"low, flat (diffuse)",1,0.839,Stratus,True,0.6
+40,img_01036,Cirrostratus/Cirrus,0.9256,True,log,slightly reduced,1,0.586,Cirrostratus/Cirrus,True,0.6
+41,img_00097,Cumulus,0.5913,False,review,high but broken,3,0.298,Cumulus,True,0.6
+42,img_00595,Cirrostratus/Cirrus,0.9181,True,alert,slightly reduced,1,0.225,Cirrostratus/Cirrus,True,0.6
+43,img_00790,Stratus,0.9205,True,log,"low, flat (diffuse)",1,0.861,Stratus,True,0.6
+44,img_01728,Stratocumulus/Altostratus,0.9081,True,log,"reduced, variable",2,0.79,Stratocumulus/Altostratus,True,0.6
+45,img_00182,Clear sky,0.5567,False,review,"high, stable",0,0.182,Cirrostratus/Cirrus,False,0.6
+46,img_01205,Altocumulus/Cirrocumulus,0.4884,False,review,"moderate, patchy",2,0.844,Stratocumulus/Altostratus,False,0.6
+47,img_01220,Altocumulus/Cirrocumulus,0.9495,True,log,"moderate, patchy",2,0.63,Altocumulus/Cirrocumulus,True,0.6
+48,img_00474,Clear sky,0.8831,True,log,"high, stable",0,0.24,Clear sky,True,0.6
+49,img_00991,Stratus,0.934,True,log,"low, flat (diffuse)",1,0.717,Stratus,True,0.6
+50,img_01253,Cumulonimbus/Nimbostratus,0.5988,False,review,"very low, storm",3,0.793,Stratocumulus/Altostratus,False,0.6
+51,img_00411,Stratus,0.9255,True,alert/log,"low, flat (diffuse)",1,0.878,Stratus,True,0.6
+52,img_00809,Stratocumulus/Altostratus,0.7468,True,alert/log,"reduced, variable",2,0.332,Stratocumulus/Altostratus,True,0.6
+53,img_00179,Stratus,0.9261,True,alert/log,"low, flat (diffuse)",1,0.867,Stratus,True,0.6
+54,img_00740,Stratocumulus/Altostratus,0.5347,False,review,"reduced, variable",2,0.805,Stratocumulus/Altostratus,True,0.6
+55,img_01302,Stratocumulus/Altostratus,0.479,False,review,"reduced, variable",2,0.758,Stratus,False,0.6
