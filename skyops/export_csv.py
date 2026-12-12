@@ -34,7 +34,7 @@ def main():
     day = json.loads((DATA / "day.json").read_text())
     live = json.loads((DATA / "live_state.json").read_text()) if (DATA / "live_state.json").exists() else {}
     route = {p["id"]: p["route"] for p in live.get("processed", [])}
-    rows = [dict(frame=f["t"] + 1, image=f["id"], predicted=f["pred_name"], confidence=f["conf"],
+    rows = [dict(frame=f["t"] + 1, replay_second=f["t"] * 4, image=f["id"], predicted=f["pred_name"], confidence=f["conf"],
                  trusted=f["trusted"], n8n_route=route.get(f["id"], "alert/log" if f["trusted"] else "review"),
                  pv_output=f["pv_output"], ramp_risk_0to3=f["ramp_risk"], cloud_cover=f["cloud_cover"],
                  true_class=f["true_name"], model_correct=f["correct"], trust_threshold=day["trust"])
@@ -71,14 +71,22 @@ def main():
             "nebius_cv_convnext_tiny.in12k_ft_in1k_288_e12_sky_augsky_seed1": "... seed 1 (Nebius H100)",
             "nebius_cv_convnext_tiny.in12k_ft_in1k_288_e12_sky_ld0.85_lr0.001_augsky": "... layer-wise LR decay (Nebius)",
             "hc_dino_lr_sky": "DINOv2 + sky physics features",
-            "ens_cnx_hcdinosky_avg": "Ensemble v1 (uploaded, LB 0.93)", "ens_2seed_hc": "Ensemble v2 (2 seeds + physics)"}
+            "nebius_cv_convnext_tiny.in12k_ft_in1k_384_e12_sky_augsky": "... 384 px images (Nebius)",
+            "nebius_cv_swin_tiny_patch4_window7_224.ms_in22k_ft_in1k_288_e12_sky_augsky": "Swin-T transformer, seed 0 (Nebius)",
+            "nebius_cv_swin_tiny_patch4_window7_224.ms_in22k_ft_in1k_288_e12_sky_augsky_seed1": "Swin-T transformer, seed 1 (Nebius)",
+            "nebius_cv_convnext_tiny.dinov3_lvd1689m_288_e12_sky_ld0.75_lr0.0003_augsky": "ConvNeXt, DINOv3 pretraining (Nebius)",
+            "ens_cnx_hcdinosky_avg": "Ensemble v1 (uploaded, LB 0.93)", "ens_2seed_hc": "Ensemble v2 (2 seeds + physics)",
+            "final_B": "Ensemble v2 + Swin-T", "final_E": "Ensemble v2 + DINOv3-ConvNeXt", "final_F": "Ensemble v2 + Swin-T + DINOv3"}
     have = set(exp.name)
     extra = []
     for k in pick:                                   # runs trained on Nebius log on the server: read their metrics
         mf = RUNS / k / "metrics.json"
         if k not in have and mf.exists():
             m = json.loads(mf.read_text())
-            extra.append({c: m.get(c) for c in ("oof_f1", "ci_lo", "ci_hi", "fold_min", "fold_max")} | {"name": k})
+            fs = m.get("fold_scores") or [None]
+            extra.append({"oof_f1": m.get("oof_f1"), "ci_lo": m.get("ci_lo"), "ci_hi": m.get("ci_hi"), "name": k,
+                          "fold_min": m.get("fold_min", min(fs) if fs[0] is not None else None),
+                          "fold_max": m.get("fold_max", max(fs) if fs[0] is not None else None)})
     exp = pd.concat([exp, pd.DataFrame(extra)], ignore_index=True)
     j = exp[exp.name.isin(pick)].copy()
     j["model"] = j.name.map(pick)

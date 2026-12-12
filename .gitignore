@@ -14,3 +14,6 @@ __pycache__/
 /_reference/
 /.claude/
 /skyops/data/
+/final_submission/
+/dashboard/
+/skyops/control_room.py

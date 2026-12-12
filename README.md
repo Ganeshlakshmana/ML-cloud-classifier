@@ -14,6 +14,8 @@ Cloud-type classification from 180° all-sky camera images (TU Berlin ML Hackath
    - ConvNeXt-Tiny (in12k), fine-tuned at 288 px, 12 epochs, label smoothing, test-time flips.
    - Frozen DINOv2 features fused with hand-crafted sky physics features (red/blue ratio, texture, sun
      region) in a logistic regression (`cloudkit/handcrafted.py`).
+   - Swin-T transformer (ImageNet-22k) and ConvNeXt with DINOv3 pretraining, trained on a Nebius H100 with the same
+     pipeline (`common.py` sets the Swin window to img/32 so 288 px tiles exactly).
 4. **Ensemble** (`cloudkit/ensemble.py`): a plain probability average, chosen because averaging scored
    at least as well as tuned weights when both were tested on held-out folds.
 
@@ -30,16 +32,21 @@ Cloud-type classification from 180° all-sky camera images (TU Berlin ML Hackath
 | ConvNeXt, raw images | 0.895 |
 | ConvNeXt, cleaned + colour-safe aug | 0.923 (gain over raw is statistically real: +0.028, CI [+0.014, +0.043]) |
 | DINOv2 + sky features, cleaned | 0.912 |
+| Swin-T transformer (2 seeds, Nebius) | 0.918 / 0.924 |
 | Ensemble (2 ConvNeXt seeds + sky features) | 0.935 |
+| Ensemble + Swin-T | 0.938 |
 
 The first uploaded ensemble scored OOF 0.928 and validation leaderboard 0.93, so the cross-validation estimate held on
 the leaderboard.
 
 ## Layout
 
+- `notebooks/skyclass_experiments.ipynb` - **start here**: the approach and every experiment with its measured result
+- `experiments/all_runs.csv` - all runs (local Mac and Nebius H100): held-out macro-F1, CI, worst/best fold
 - `cloudkit/` - data prep, training (`cv.py`), feature probes, ensembling, comparison, prediction, submission checks
 - `cloudkit/xai.py`, `notebooks/explainability_demo.ipynb` - Grad-CAM, SHAP and LIME explanations
-- `dashboard/` - live training dashboard and network view
+- `skyops/` - n8n "SkyOps" operations loop (`live.py`, workflow exports in `skyops/n8n/`) and dashboard CSVs (`skyops/exports/`)
+- `SUBMISSION.md` - partner usage (Nebius, n8n, Claude, Dashtera) and the dashboard build recipe
 - `docs/` - figures (cleaning before/after, obstruction mask, confident errors)
 
 ## Reproduce
