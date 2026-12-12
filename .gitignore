@@ -13,3 +13,4 @@ __pycache__/
 # local-only: research notes, working plan, dev tools, app config
 /_reference/
 /.claude/
+/skyops/data/

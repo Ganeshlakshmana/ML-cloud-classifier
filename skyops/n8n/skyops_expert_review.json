@@ -1,0 +1,119 @@
+{
+ "name": "SkyOps expert review (human in the loop)",
+ "nodes": [
+  {
+   "parameters": {
+    "formTitle": "SkyOps expert review",
+    "formDescription": "The cloud classifier was unsure about this sky (below its 60% trust threshold). Look at the frame in the SkyOps station tab and choose the cloud type you see.",
+    "formFields": {
+     "values": [
+      {
+       "fieldLabel": "Frame ID",
+       "fieldName": "frame_id",
+       "fieldType": "hiddenField"
+      },
+      {
+       "fieldLabel": "Model's guess",
+       "fieldName": "model_guess",
+       "fieldType": "hiddenField"
+      },
+      {
+       "fieldLabel": "Cloud type you see",
+       "fieldName": "cloud_type",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "Clear sky"
+         },
+         {
+          "option": "Cumulonimbus/Nimbostratus"
+         },
+         {
+          "option": "Cumulus"
+         },
+         {
+          "option": "Stratocumulus/Altostratus"
+         },
+         {
+          "option": "Stratus"
+         },
+         {
+          "option": "Cirrostratus/Cirrus"
+         },
+         {
+          "option": "Altocumulus/Cirrocumulus"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "How sure are you?",
+       "fieldName": "expert_confidence",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "certain"
+         },
+         {
+          "option": "fairly sure"
+         },
+         {
+          "option": "guessing"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "responseMode": "lastNode",
+    "options": {
+     "path": "skyops-review",
+     "appendAttribution": false
+    }
+   },
+   "name": "Expert review form",
+   "type": "n8n-nodes-base.formTrigger",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "skyops-review"
+  },
+  {
+   "parameters": {
+    "operation": "completion",
+    "respondWith": "redirect",
+    "redirectUrl": "=http://localhost:8766/label?id={{ encodeURIComponent($json.frame_id) }}&label={{ encodeURIComponent($json.cloud_type) }}&model_guess={{ encodeURIComponent($json.model_guess) }}&sure={{ encodeURIComponent($json.expert_confidence) }}"
+   },
+   "name": "Send label to SkyOps station",
+   "type": "n8n-nodes-base.form",
+   "typeVersion": 1,
+   "position": [
+    260,
+    300
+   ],
+   "webhookId": "skyops-review-end"
+  }
+ ],
+ "connections": {
+  "Expert review form": {
+   "main": [
+    [
+     {
+      "node": "Send label to SkyOps station",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}
