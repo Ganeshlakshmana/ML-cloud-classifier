@@ -7,44 +7,44 @@ Clear sky,Stratus,0
 Clear sky,Cirrostratus/Cirrus,3
 Clear sky,Altocumulus/Cirrocumulus,0
 Cumulonimbus/Nimbostratus,Clear sky,0
-Cumulonimbus/Nimbostratus,Cumulonimbus/Nimbostratus,62
+Cumulonimbus/Nimbostratus,Cumulonimbus/Nimbostratus,60
 Cumulonimbus/Nimbostratus,Cumulus,0
 Cumulonimbus/Nimbostratus,Stratocumulus/Altostratus,0
-Cumulonimbus/Nimbostratus,Stratus,2
+Cumulonimbus/Nimbostratus,Stratus,4
 Cumulonimbus/Nimbostratus,Cirrostratus/Cirrus,0
 Cumulonimbus/Nimbostratus,Altocumulus/Cirrocumulus,0
 Cumulus,Clear sky,1
 Cumulus,Cumulonimbus/Nimbostratus,0
-Cumulus,Cumulus,113
-Cumulus,Stratocumulus/Altostratus,2
+Cumulus,Cumulus,114
+Cumulus,Stratocumulus/Altostratus,1
 Cumulus,Stratus,0
 Cumulus,Cirrostratus/Cirrus,2
 Cumulus,Altocumulus/Cirrocumulus,0
 Stratocumulus/Altostratus,Clear sky,0
 Stratocumulus/Altostratus,Cumulonimbus/Nimbostratus,2
-Stratocumulus/Altostratus,Cumulus,10
-Stratocumulus/Altostratus,Stratocumulus/Altostratus,454
+Stratocumulus/Altostratus,Cumulus,7
+Stratocumulus/Altostratus,Stratocumulus/Altostratus,456
 Stratocumulus/Altostratus,Stratus,14
-Stratocumulus/Altostratus,Cirrostratus/Cirrus,1
-Stratocumulus/Altostratus,Altocumulus/Cirrocumulus,10
+Stratocumulus/Altostratus,Cirrostratus/Cirrus,3
+Stratocumulus/Altostratus,Altocumulus/Cirrocumulus,9
 Stratus,Clear sky,0
-Stratus,Cumulonimbus/Nimbostratus,3
+Stratus,Cumulonimbus/Nimbostratus,4
 Stratus,Cumulus,0
-Stratus,Stratocumulus/Altostratus,4
+Stratus,Stratocumulus/Altostratus,3
 Stratus,Stratus,209
 Stratus,Cirrostratus/Cirrus,0
 Stratus,Altocumulus/Cirrocumulus,0
-Cirrostratus/Cirrus,Clear sky,8
+Cirrostratus/Cirrus,Clear sky,9
 Cirrostratus/Cirrus,Cumulonimbus/Nimbostratus,0
-Cirrostratus/Cirrus,Cumulus,4
+Cirrostratus/Cirrus,Cumulus,2
 Cirrostratus/Cirrus,Stratocumulus/Altostratus,0
 Cirrostratus/Cirrus,Stratus,0
-Cirrostratus/Cirrus,Cirrostratus/Cirrus,193
-Cirrostratus/Cirrus,Altocumulus/Cirrocumulus,4
+Cirrostratus/Cirrus,Cirrostratus/Cirrus,195
+Cirrostratus/Cirrus,Altocumulus/Cirrocumulus,3
 Altocumulus/Cirrocumulus,Clear sky,0
 Altocumulus/Cirrocumulus,Cumulonimbus/Nimbostratus,0
 Altocumulus/Cirrocumulus,Cumulus,0
-Altocumulus/Cirrocumulus,Stratocumulus/Altostratus,4
+Altocumulus/Cirrocumulus,Stratocumulus/Altostratus,3
 Altocumulus/Cirrocumulus,Stratus,0
 Altocumulus/Cirrocumulus,Cirrostratus/Cirrus,0
-Altocumulus/Cirrocumulus,Altocumulus/Cirrocumulus,56
+Altocumulus/Cirrocumulus,Altocumulus/Cirrocumulus,57

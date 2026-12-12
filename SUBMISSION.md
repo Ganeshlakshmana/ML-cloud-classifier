@@ -8,9 +8,9 @@
 |---|---|---|---|
 | Ensemble v1 (first upload) | 0.928 | 94.0% | **0.93** |
 | Ensemble v2 (2 ConvNeXt seeds + DINOv2 physics model) | 0.935 | 94.6% | |
-| **Final pick: Ensemble v2** | 0.935 | 94.6% | |
+| **Ensemble v2 + Swin-T transformer (best upload)** | **0.938** | **94.9%** | **0.96** |
 
-Our held-out estimate (0.928) matched the leaderboard (0.93), so the validation predicts the hidden test.
+Our held-out estimate tracked the validation leaderboard all day: 0.928 vs 0.93 for the first upload, and the best held-out ensemble was also the best on the leaderboard.
 
 ## 2. Approach (what moved the score, measured)
 
@@ -33,11 +33,13 @@ The candidates and the decision rule were fixed before the results came in. A ca
 
 | Candidate | Held-out macro-F1 | Folds | Verdict |
 |---|---|---|---|
-| **A: Ensemble v2** | 0.9347 | .946 .938 .949 .911 .931 | **final pick** |
-| B: A + Swin-T (2 seeds) | 0.9377 | .956 .934 .942 .927 .930 | +0.0031, but loses on 3 folds; alternative upload |
+| A: Ensemble v2 | 0.9347 | .946 .938 .949 .911 .931 | rule's pick, uploaded |
+| **B: A + Swin-T (2 seeds)** | **0.9377** | .956 .934 .942 .927 .930 | +0.0031 and the best worst fold, but loses on 3 folds; also uploaded: **validation LB 0.96, our best** |
 | D: Swin-T only | 0.9261 | | below A |
 | E: A + DINOv3-ConvNeXt | 0.9343 | | no gain |
 | F: A + Swin-T + DINOv3 | 0.9358 | | below the +0.003 margin |
+
+Last checks on B (plain probability average): nested-fold per-class bias correction (−0.006) and fitted member weights (−0.009, a real drop) both hurt, so the plain average stays.
 
 Single models: ConvNeXt-T 0.923, Swin-T 0.918 / 0.924, DINOv3-ConvNeXt 0.924. All are within noise of each other, which is what the small-data literature predicts.
 
@@ -49,7 +51,7 @@ Single models: ConvNeXt-T 0.923, Swin-T 0.918 / 0.924, DINOv3-ConvNeXt 0.924. Al
 - Nebius is also the retraining target of the n8n loop. When n8n requests a retrain, the station uploads labels and queues a GPU fine-tune that starts when the slice is free.
 
 ### n8n Pro: "SkyOps", a trust-aware operations loop
-The classifier outputs a cloud type plus a confidence. We measured that confidence ≥ 0.6 is right **96.7%** of the time, covering 93.5% of frames. Below 0.6 the model is wrong **36.7%** of the time. n8n turns that into operations. Both workflows were built and published through the n8n MCP server from Claude Code.
+The classifier outputs a cloud type plus a confidence. We measured that confidence ≥ 0.6 is right **96.7%** of the time, covering 93.8% of frames. Below 0.6 the model is wrong **about a third** of the time. n8n turns that into operations. Both workflows were built and published through the n8n MCP server from Claude Code.
 
 1. **SkyOps router**: webhook `/webhook/skyops-frame`, 12 nodes.
    - A Code node assigns trust and maps each cloud type to solar-power impact (PV output and ramp risk 0–3).
@@ -114,3 +116,24 @@ How this covers the four judging criteria:
 - **Variety and difficulty:** 3D point cloud, polar heatmaps, heatmap, playback.
 - **Looks:** one dark theme, a consistent class palette.
 - **Animation:** data playback of the replayed day.
+
+## 6. Two-minute pitch (if top 5)
+
+1. **Problem (15 s).** Sky cameras already sit at solar plants and airports, but the cloud *type* is still judged by eye. Japan's weather agency dropped cloud-type reports in 2024 rather than automate them. We classify 7 cloud types from a fisheye image.
+2. **What made it work (40 s).**
+   - We masked the camera housing and lightning rod, and augmented without hue shifts, because colour is physics (the red/blue ratio). That was our biggest real gain.
+   - We validated honestly: grouped folds and bootstrap tests. Our held-out score predicted the leaderboard all day.
+   - Following the literature, we trained a CNN (ConvNeXt), a transformer (Swin-T, on Nebius GPUs) and a DINOv2 + sky-physics model. Single models plateau. Combining models that make different mistakes gave our best result.
+3. **Make it useful: n8n SkyOps (40 s).**
+   - The confidence is calibrated: above 0.6 it is right 97% of the time.
+   - n8n routes each frame:
+     - Confident regime change → alert with a Claude briefing for the grid operator ("pre-charge battery").
+     - Routine frame → quiet log.
+     - Unsure frame → Claude vision second opinion plus an expert form.
+   - Retraining on Nebius triggers automatically.
+   - We measured that Claude vision alone is less accurate than our CNN on hard frames, so it explains and flags but never labels the training data.
+4. **Close (15 s).** Honest numbers, a model that knows when it is unsure, and an operations loop around it. Code, notebook and every experiment are on GitHub.
+
+Likely Q&A:
+- *Why not 100%?* Adjacent stratiform types are ambiguous even for human observers. We optimised for the hidden test, not the visible leaderboard.
+- *Why ConvNeXt?* Small-data benchmarks favour it. The Swin-T and DINOv3 runs confirmed the plateau.

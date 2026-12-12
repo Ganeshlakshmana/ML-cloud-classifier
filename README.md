@@ -34,7 +34,7 @@ Cloud-type classification from 180° all-sky camera images (TU Berlin ML Hackath
 | DINOv2 + sky features, cleaned | 0.912 |
 | Swin-T transformer (2 seeds, Nebius) | 0.918 / 0.924 |
 | Ensemble (2 ConvNeXt seeds + sky features) | 0.935 |
-| Ensemble + Swin-T | 0.938 |
+| **Ensemble + Swin-T (best upload, validation LB 0.96)** | **0.938** |
 
 The first uploaded ensemble scored OOF 0.928 and validation leaderboard 0.93, so the cross-validation estimate held on
 the leaderboard.

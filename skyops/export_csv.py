@@ -41,7 +41,7 @@ def main():
             for f in day["frames"]]
     pd.DataFrame(rows).to_csv(OUT / "1_live_day.csv", index=False)
 
-    o = pd.read_csv(RUNS / "ens_2seed_hc/oof.csv")
+    o = pd.read_csv(RUNS / "final_B/oof.csv")   # the uploaded best: Ensemble v2 + Swin-T
     P = o[[f"p_{k}" for k in range(7)]].to_numpy()
     pred, conf, y = P.argmax(1), P.max(1), o.y.to_numpy()
     bins = [0, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.01]
@@ -76,7 +76,7 @@ def main():
             "nebius_cv_swin_tiny_patch4_window7_224.ms_in22k_ft_in1k_288_e12_sky_augsky_seed1": "Swin-T transformer, seed 1 (Nebius)",
             "nebius_cv_convnext_tiny.dinov3_lvd1689m_288_e12_sky_ld0.75_lr0.0003_augsky": "ConvNeXt, DINOv3 pretraining (Nebius)",
             "ens_cnx_hcdinosky_avg": "Ensemble v1 (uploaded, LB 0.93)", "ens_2seed_hc": "Ensemble v2 (2 seeds + physics)",
-            "final_B": "Ensemble v2 + Swin-T", "final_E": "Ensemble v2 + DINOv3-ConvNeXt", "final_F": "Ensemble v2 + Swin-T + DINOv3"}
+            "final_B": "Ensemble v2 + Swin-T (uploaded, best)", "final_E": "Ensemble v2 + DINOv3-ConvNeXt", "final_F": "Ensemble v2 + Swin-T + DINOv3"}
     have = set(exp.name)
     extra = []
     for k in pick:                                   # runs trained on Nebius log on the server: read their metrics
