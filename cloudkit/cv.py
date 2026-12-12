@@ -45,8 +45,9 @@ def fit_fold(a, tr_paths, tr_y, va_paths, va_y, n_cls, device, seed, log):
     cfg = timm.data.resolve_model_data_config(model)
     mean, std = list(cfg["mean"]), list(cfg["std"])
     mask, crop = not a.no_mask, not a.no_crop
-    tf_tr = build_transforms(a.img_size, mean, std, mask, 0.98, crop, train=True, robust=not a.no_robust)
-    tf_va = build_transforms(a.img_size, mean, std, mask, 0.98, crop, train=False)
+    tf_tr = build_transforms(a.img_size, mean, std, mask, 0.98, crop, train=True, robust=not a.no_robust,
+                             clean=a.clean, aug=a.aug)
+    tf_va = build_transforms(a.img_size, mean, std, mask, 0.98, crop, train=False, clean=a.clean)
     model.to(device)
     kw = dict(batch_size=a.batch, num_workers=a.workers, persistent_workers=a.workers > 0)
     dl_tr = DataLoader(ImgDS(tr_paths, tr_y, tf_tr), shuffle=True, drop_last=len(tr_y) > a.batch, **kw)
@@ -79,7 +80,8 @@ def fit_fold(a, tr_paths, tr_y, va_paths, va_y, n_cls, device, seed, log):
             best, best_state = vf1, {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     if best_state is not None:
         model.load_state_dict(best_state)
-    meta = dict(model_name=a.model, img_size=a.img_size, mask=mask, mask_ratio=0.98, crop=crop, mean=mean, std=std)
+    meta = dict(model_name=a.model, img_size=a.img_size, mask=mask, mask_ratio=0.98, crop=crop, mean=mean, std=std,
+                clean=a.clean, aug=a.aug)
     return model, tf_va, meta
 
 
@@ -108,6 +110,9 @@ def main():
                     "from TRAIN folds only, still scored in OOF so the comparison stays fair")
     ap.add_argument("--metric", default="macro", choices=["macro", "weighted", "micro"])
     ap.add_argument("--tta", type=int, default=4)
+    ap.add_argument("--clean", default=None, help="obstruction mask png (skyprep.SkyClean)")
+    ap.add_argument("--aug", default=None, choices=["robust", "none", "sky"], help="augmentation set")
+    ap.add_argument("--tag", default="", help="suffix for the run name")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--save-models", action="store_true", default=True)
     ap.add_argument("--device"); ap.add_argument("--name"); ap.add_argument("--limit", type=int, default=0)
@@ -137,7 +142,8 @@ def main():
         print(f"[drop] {sum(str(p) in drop for p in paths)} suspected-mislabelled images left out of TRAINING folds")
 
     tag = f"{a.model}_{a.img_size}_e{a.epochs}" + ("_nomask" if a.no_mask else "") + \
-          ("_norobust" if a.no_robust else "") + ("_pseudo" if a.extra_csv else "") + ("_clean" if a.drop_csv else "") + \
+          ("_norobust" if a.no_robust else "") + ("_pseudo" if a.extra_csv else "") + ("_dropnoisy" if a.drop_csv else "") + \
+          ("_sky" if a.clean else "") + (f"_aug{a.aug}" if a.aug else "") + (f"_{a.tag}" if a.tag else "") + \
           (f"_f{''.join(map(str, run_folds))}" if a.only_folds else "") + (f"_s{len(seeds)}" if len(seeds) > 1 else "")
     name = a.name or f"cv_{tag}"
     out = RUNS / name; out.mkdir(parents=True, exist_ok=True)

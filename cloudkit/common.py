@@ -363,21 +363,33 @@ class Preprocess:
         return img
 
 
-def build_transforms(size, mean, std, mask=True, mask_ratio=0.98, crop=True, train=True, robust=True):
+def build_transforms(size, mean, std, mask=True, mask_ratio=0.98, crop=True, train=True, robust=True,
+                     clean=None, aug=None):
+    """clean: obstruction-mask png -> SkyClean right after geometry. aug: None/'robust'/'none'/'sky'
+    ('sky' = geometry + brightness/contrast only: keeps the colour (red/blue ratio) cues)."""
     import torch
     from torchvision.transforms import v2 as T
     pre = Preprocess(size, mask, mask_ratio, crop)
+    pres = [pre]
+    if clean:
+        from skyprep import SkyClean
+        pres.append(SkyClean(clean))
+    if aug is not None:
+        robust = aug == "robust"
     to_tensor = [T.PILToTensor(), T.ToDtype(torch.float32, scale=True)]
     norm = T.Normalize(mean, std)
     if not train:
-        return T.Compose([pre, *to_tensor, norm])
-    ops = [pre,
+        return T.Compose([*pres, *to_tensor, norm])
+    ops = [*pres,
            T.RandomRotation(180, fill=0),               # zenith sky has no "up"
            T.RandomHorizontalFlip(), T.RandomVerticalFlip()]
     if robust:
         ops += [ExposureShift(0.3), SunGlare(0.25), LensDirt(0.2), Blur(0.15),
                 LowRes(0.15), JPEGArtifacts(0.2), T.RandomGrayscale(0.05)]
-    ops += [T.ColorJitter(0.2, 0.2, 0.15, 0.02)]
+    if aug == "sky":
+        ops += [LensDirt(0.15), Blur(0.1), T.ColorJitter(0.15, 0.15, 0, 0)]
+    else:
+        ops += [T.ColorJitter(0.2, 0.2, 0.15, 0.02)]
     if mask:   # augmentations may paint outside the circle -> re-mask
         ops += [ReMask(mask_ratio)]
     ops += to_tensor
