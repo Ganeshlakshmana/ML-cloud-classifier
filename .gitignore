@@ -1,0 +1,11 @@
+# data and outputs stay out of git (large / regenerable)
+data/
+runs/
+cloudkit/.venv/
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.npz
+*.zip
+.DS_Store
