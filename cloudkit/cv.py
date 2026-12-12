@@ -55,6 +55,13 @@ def fit_fold(a, tr_paths, tr_y, va_paths, va_y, n_cls, device, seed, log):
     cnt = np.bincount(tr_y, minlength=n_cls).astype(float) + 1
     w = torch.tensor((cnt.max() / cnt) ** 0.5, dtype=torch.float32); w = (w / w.mean()).to(device)
     crit = nn.CrossEntropyLoss(weight=None if a.no_class_weights else w, label_smoothing=a.label_smoothing)
+    mix = None
+    if a.mixup:   # blend pairs of skies + their (smoothed) labels: regularises, fits mixed-cloud scenes
+        from timm.data import Mixup
+        from timm.loss import SoftTargetCrossEntropy
+        mix = Mixup(mixup_alpha=a.mixup, cutmix_alpha=0.0, prob=a.mixup_prob,
+                    label_smoothing=a.label_smoothing, num_classes=n_cls)
+        crit_mix = SoftTargetCrossEntropy()
     if a.layer_decay:   # differential LR: head at a.lr, each earlier block x layer_decay (timm grouping)
         from timm.optim import create_optimizer_v2
         opt = create_optimizer_v2(model, opt="adamw", lr=a.lr, weight_decay=a.wd, layer_decay=a.layer_decay)
@@ -70,7 +77,10 @@ def fit_fold(a, tr_paths, tr_y, va_paths, va_y, n_cls, device, seed, log):
         model.train(); t0 = time.time(); tl, n, correct = 0.0, 0, 0
         for x, y in dl_tr:
             x, y = x.to(device), y.to(device)
-            out = model(x); loss = crit(out, y)
+            if mix is not None and len(y) % 2 == 0:
+                xm, ym = mix(x, y); out = model(xm); loss = crit_mix(out, ym)
+            else:
+                out = model(x); loss = crit(out, y)
             opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
             tl += loss.item() * len(y); n += len(y); correct += (out.argmax(1) == y).sum().item()
         model.eval(); vp = []
@@ -119,6 +129,8 @@ def main():
     ap.add_argument("--clean", default=None, help="obstruction mask png (skyprep.SkyClean)")
     ap.add_argument("--aug", default=None, choices=["robust", "none", "sky"], help="augmentation set")
     ap.add_argument("--tag", default="", help="suffix for the run name")
+    ap.add_argument("--mixup", type=float, default=None, help="mixup alpha, e.g. 0.2 (soft-target loss, no class weights)")
+    ap.add_argument("--mixup-prob", type=float, default=0.8)
     ap.add_argument("--layer-decay", type=float, default=None, help="layer-wise LR decay (differential LR), e.g. 0.85")
     ap.add_argument("--zoom", type=float, default=None, help="zenith zoom: keep this central fraction of the disc (e.g. 0.62)")
     ap.add_argument("--workers", type=int, default=4)
@@ -151,7 +163,7 @@ def main():
 
     tag = f"{a.model}_{a.img_size}_e{a.epochs}" + ("_nomask" if a.no_mask else "") + \
           ("_norobust" if a.no_robust else "") + ("_pseudo" if a.extra_csv else "") + ("_dropnoisy" if a.drop_csv else "") + \
-          ("_sky" if a.clean else "") + (f"_zoom{a.zoom}" if a.zoom else "") + (f"_ld{a.layer_decay}_lr{a.lr:g}" if a.layer_decay else "") + (f"_aug{a.aug}" if a.aug else "") + (f"_{a.tag}" if a.tag else "") + \
+          ("_sky" if a.clean else "") + (f"_zoom{a.zoom}" if a.zoom else "") + (f"_ld{a.layer_decay}_lr{a.lr:g}" if a.layer_decay else "") + (f"_mix{a.mixup:g}" if a.mixup else "") + (f"_aug{a.aug}" if a.aug else "") + (f"_{a.tag}" if a.tag else "") + \
           (f"_f{''.join(map(str, run_folds))}" if a.only_folds else "") + (f"_s{len(seeds)}" if len(seeds) > 1 else "")
     name = a.name or f"cv_{tag}"
     out = RUNS / name; out.mkdir(parents=True, exist_ok=True)
