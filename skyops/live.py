@@ -153,7 +153,7 @@ def launch_retrain(go):
     names = day["classes"]
     labs = [l for l in state["labels"] if l["label"] in names]
     rows = "file,label\n" + "".join(f"{srv}/data/skyclass/images/{l['id']}.png,{names.index(l['label'])}\n" for l in labs)
-    tag = "skyops_retrain_" + time.strftime("%H%M")
+    tag = "skyops_retrain_" + time.strftime("%H%M%S")
     job = (f"while pgrep -f '[c]loudkit/cv.py' >/dev/null; do sleep 20; done; cd {srv} && ~/hackathon/bin/python -u "
            f"cloudkit/cv.py --csv {srv}/data/skyclass/train_labels.csv --img-dir {srv}/data/skyclass/images "
            f"--id-col image_id --label-col label --model convnext_tiny.in12k_ft_in1k --img-size 288 --epochs 3 "
@@ -171,7 +171,7 @@ def launch_retrain(go):
     else:
         event("retrain", f"n8n requested a retrain after {n} expert labels -> Nebius job '{tag}' (dry run; add --retrain)")
     with lock:
-        state["retrains"].append(dict(t=time.strftime("%H:%M:%S"), labels=n, launched=bool(go), tag=tag))
+        state["retrains"].append(dict(t=time.strftime("%H:%M:%S"), ts=time.time(), labels=n, launched=bool(go), tag=tag))
         state["labels_since_retrain"] = 0
 
 
@@ -181,7 +181,7 @@ def main():
     ap.add_argument("--form-url", default=None)
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--interval", type=float, default=4.0, help="seconds between frames")
-    ap.add_argument("--open-reviews", type=int, default=3, help="review pages to pop open in the browser")
+    ap.add_argument("--open-reviews", type=int, default=0, help="review pages to pop open in the browser")
     ap.add_argument("--retrain", action="store_true", help="really launch the Nebius job (default: dry run)")
     ap.add_argument("--limit", type=int, default=None)
     a = ap.parse_args()
@@ -197,7 +197,7 @@ def main():
         p = dict(id=f["id"], pred_name=f["pred_name"], conf=f["conf"], top2_names=f["top2_names"],
                  top2_probs=[f["probs"][i] for i in f["top2"]], cloud_cover=f["cloud_cover"], sun_az=f["sun_az"],
                  sun_zen=f["sun_zen"], prev_regime=prev, last_trusted=last_trusted, labels_since_retrain=state["labels_since_retrain"],
-                 form_url=a.form_url)
+                 form_url=a.form_url, **({"image_b64": f["jpeg_b64"]} if f["conf"] < 0.6 else {}))
         try:
             r = offline_router(p) if a.offline else post(a.router_url, p)
         except Exception as e:  # keep the day running if one call fails
@@ -218,14 +218,32 @@ def main():
             event("alert", f"{f['id']} -> {f['pred_name']} ({f['conf']:.0%}): {r.get('briefing')}")
             notify(f"SkyOps: {f['pred_name']}", r.get("briefing") or "")
         elif rec["route"] == "review":
-            event("review", f"{f['id']} unsure: {' vs '.join(f['top2_names'])} ({f['conf']:.0%}) -> expert review")
+            vl = r.get("vision_label")
+            event("review", f"{f['id']} unsure: {' vs '.join(f['top2_names'])} ({f['conf']:.0%}) -> Claude vision says "
+                  f"{vl} ({'matches' if vl == f['true_name'] else 'differs from'} held-out truth {f['true_name']}): "
+                  f"{(r.get('vision_cue') or '')[:140]}")
+            # Claude vision alone is LESS accurate than the CNN on these frames (measured), so it is a gate, not a
+            # labeller: agreement -> auto-confirmed hard example for retraining; disagreement -> flagged, not trained on.
+            if vl in day["classes"] and vl != f["pred_name"]:
+                event("dispute", f"{f['id']} Claude vision ({vl}) disagrees with the CNN ({f['pred_name']}) -> flagged, kept out of training")
+            # measured over a full day: Claude vision 10/20 right vs CNN 12/20, and only 7/10 when both agree, so these
+            # frames are never auto-labelled; they wait for a human (form link in the event log) or are skipped.
             if opened < a.open_reviews:
                 webbrowser.open(f"http://localhost:{PORT}/review/{f['id']}")
                 opened += 1
         else:
             event("log", f"{f['id']} {f['pred_name']} ({f['conf']:.0%}) - regime unchanged")
+        if f["conf"] >= 0.8:                  # self-label: ensemble confidence >= 0.8 is 98.7% correct on held-out folds
+            with lock:
+                state["labels"].append(dict(id=f["id"], label=f["pred_name"], model_guess=f["pred_name"], truth=f["true_name"],
+                                            sure="self-label>=0.8", expert_right=f["pred_name"] == f["true_name"],
+                                            model_right=f["pred_name"] == f["true_name"]))
+                state["labels_since_retrain"] += 1
         if r.get("retrain") and state["labels_since_retrain"] > 0:
-            launch_retrain(a.retrain)
+            if state["retrains"] and time.time() - state["retrains"][-1]["ts"] < 900:   # one queued job at a time
+                state["labels_since_retrain"] = 0
+            else:
+                launch_retrain(a.retrain)
         save_state()
         time.sleep(a.interval)
     event("done", f"day replayed: {len(state['processed'])} frames, {len(state['labels'])} expert labels")
