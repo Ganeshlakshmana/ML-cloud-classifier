@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Ensemble v1 (first upload) | 0.928 | 94.0% | **0.93** |
 | Ensemble v2 (2 ConvNeXt seeds + DINOv2 physics model) | 0.935 | 94.6% | |
-| Final pick | see section 3 | | |
+| **Final pick: Ensemble v2** | 0.935 | 94.6% | |
 
 Our held-out estimate (0.928) matched the leaderboard (0.93), so the validation predicts the hidden test.
 
@@ -19,7 +19,7 @@ Our held-out estimate (0.928) matched the leaderboard (0.93), so the validation 
 - **Backbones, chosen from the literature** (Li et al. 2022; Hernández-López et al. 2024; Kopeć et al. 2026):
   - ConvNeXt-Tiny (ImageNet-22k), 0.923.
   - Swin-T transformer, 0.918 and 0.924 over two seeds.
-  - ConvNeXt with DINOv3 self-supervised pretraining, trained with layer-wise LR decay.
+  - ConvNeXt with DINOv3 self-supervised pretraining, trained with layer-wise LR decay, 0.924.
   - Frozen DINOv2 plus sky-physics features, 0.912.
 - **Tested, no gain:**
   - Class weights vs none: equal.
@@ -31,7 +31,15 @@ Our held-out estimate (0.928) matched the leaderboard (0.93), so the validation 
 
 The candidates and the decision rule were fixed before the results came in. A candidate replaces Ensemble v2 only if it beats it by at least 0.003 held-out and does not lose on 3 or more of the 5 folds.
 
-Candidates: Ensemble v2 (0.9347), Ensemble v2 + Swin-T (0.9377), Swin-T only (0.9261), and the DINOv3 variants. The final pick is filled in when the last Nebius run finishes.
+| Candidate | Held-out macro-F1 | Folds | Verdict |
+|---|---|---|---|
+| **A: Ensemble v2** | 0.9347 | .946 .938 .949 .911 .931 | **final pick** |
+| B: A + Swin-T (2 seeds) | 0.9377 | .956 .934 .942 .927 .930 | +0.0031, but loses on 3 folds; alternative upload |
+| D: Swin-T only | 0.9261 | | below A |
+| E: A + DINOv3-ConvNeXt | 0.9343 | | no gain |
+| F: A + Swin-T + DINOv3 | 0.9358 | | below the +0.003 margin |
+
+Single models: ConvNeXt-T 0.923, Swin-T 0.918 / 0.924, DINOv3-ConvNeXt 0.924. All are within noise of each other, which is what the small-data literature predicts.
 
 ## 4. How we used the partners
 
