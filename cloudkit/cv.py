@@ -55,7 +55,13 @@ def fit_fold(a, tr_paths, tr_y, va_paths, va_y, n_cls, device, seed, log):
     cnt = np.bincount(tr_y, minlength=n_cls).astype(float) + 1
     w = torch.tensor((cnt.max() / cnt) ** 0.5, dtype=torch.float32); w = (w / w.mean()).to(device)
     crit = nn.CrossEntropyLoss(weight=None if a.no_class_weights else w, label_smoothing=a.label_smoothing)
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd)
+    if a.layer_decay:   # differential LR: head at a.lr, each earlier block x layer_decay (timm grouping)
+        from timm.optim import create_optimizer_v2
+        opt = create_optimizer_v2(model, opt="adamw", lr=a.lr, weight_decay=a.wd, layer_decay=a.layer_decay)
+        for g in opt.param_groups:
+            g["lr"] = a.lr * g.get("lr_scale", 1.0)
+    else:
+        opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd)
     total = a.epochs * len(dl_tr); warm = max(1, len(dl_tr) // 2)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: (s + 1) / warm if s < warm else 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, total - warm))))
@@ -113,6 +119,7 @@ def main():
     ap.add_argument("--clean", default=None, help="obstruction mask png (skyprep.SkyClean)")
     ap.add_argument("--aug", default=None, choices=["robust", "none", "sky"], help="augmentation set")
     ap.add_argument("--tag", default="", help="suffix for the run name")
+    ap.add_argument("--layer-decay", type=float, default=None, help="layer-wise LR decay (differential LR), e.g. 0.85")
     ap.add_argument("--zoom", type=float, default=None, help="zenith zoom: keep this central fraction of the disc (e.g. 0.62)")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--save-models", action="store_true", default=True)
@@ -144,7 +151,7 @@ def main():
 
     tag = f"{a.model}_{a.img_size}_e{a.epochs}" + ("_nomask" if a.no_mask else "") + \
           ("_norobust" if a.no_robust else "") + ("_pseudo" if a.extra_csv else "") + ("_dropnoisy" if a.drop_csv else "") + \
-          ("_sky" if a.clean else "") + (f"_zoom{a.zoom}" if a.zoom else "") + (f"_aug{a.aug}" if a.aug else "") + (f"_{a.tag}" if a.tag else "") + \
+          ("_sky" if a.clean else "") + (f"_zoom{a.zoom}" if a.zoom else "") + (f"_ld{a.layer_decay}_lr{a.lr:g}" if a.layer_decay else "") + (f"_aug{a.aug}" if a.aug else "") + (f"_{a.tag}" if a.tag else "") + \
           (f"_f{''.join(map(str, run_folds))}" if a.only_folds else "") + (f"_s{len(seeds)}" if len(seeds) > 1 else "")
     name = a.name or f"cv_{tag}"
     out = RUNS / name; out.mkdir(parents=True, exist_ok=True)

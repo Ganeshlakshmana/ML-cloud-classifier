@@ -47,9 +47,15 @@ def extract(model, tf, files, device, tta=1, batch=64):
     return feats, ok
 
 
+def _file_hash(path, n=6):
+    """content hash so a changed mask invalidates cached features (the name alone would not)"""
+    import hashlib
+    return hashlib.md5(Path(path).read_bytes()).hexdigest()[:n]
+
+
 def get_features(model_name, img_size, mask, crop, train_files, pred_files, device, tta=1, clean=None, pool=None, zoom=None):
     import timm
-    key = f"{model_name}_{img_size}_m{int(mask)}_c{int(crop)}_t{tta}" + ("_clean" if clean else "") + (f"_{pool}" if pool else "") + (f"_zoom{zoom}" if zoom else "")
+    key = f"{model_name}_{img_size}_m{int(mask)}_c{int(crop)}_t{tta}" + (f"_clean{_file_hash(clean)}" if clean else "") + (f"_{pool}" if pool else "") + (f"_zoom{zoom}" if zoom else "")
     cache = RUNS / "feats" / f"{key}.npz"
     tr = [str(p) for p in train_files]; pr = [str(p) if p else "" for p in pred_files]
     if cache.exists():
