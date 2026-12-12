@@ -47,9 +47,9 @@ def extract(model, tf, files, device, tta=1, batch=64):
     return feats, ok
 
 
-def get_features(model_name, img_size, mask, crop, train_files, pred_files, device, tta=1, clean=None):
+def get_features(model_name, img_size, mask, crop, train_files, pred_files, device, tta=1, clean=None, pool=None):
     import timm
-    key = f"{model_name}_{img_size}_m{int(mask)}_c{int(crop)}_t{tta}" + ("_clean" if clean else "")
+    key = f"{model_name}_{img_size}_m{int(mask)}_c{int(crop)}_t{tta}" + ("_clean" if clean else "") + (f"_{pool}" if pool else "")
     cache = RUNS / "feats" / f"{key}.npz"
     tr = [str(p) for p in train_files]; pr = [str(p) if p else "" for p in pred_files]
     if cache.exists():
@@ -57,7 +57,7 @@ def get_features(model_name, img_size, mask, crop, train_files, pred_files, devi
         if list(z["train_files"]) == tr and list(z["pred_files"]) == pr:
             print(f"[feats] cached {cache}")
             return z["Xtr"], z["oktr"], z["Xpr"], z["okpr"], key
-    model = create_model(model_name, 0, img_size, pretrained=True).eval().to(device)
+    model = create_model(model_name, 0, img_size, pretrained=True, **({'global_pool': pool, 'fc_norm': False} if pool == 'avg' else {'global_pool': pool} if pool else {})).eval().to(device)
     cfg = timm.data.resolve_model_data_config(model)
     tf = build_transforms(img_size, list(cfg["mean"]), list(cfg["std"]), mask, 0.98, crop, train=False, clean=clean)
     t0 = time.time()
@@ -94,6 +94,7 @@ def main():
     ap.add_argument("--C", type=float, default=0.5)
     ap.add_argument("--device"); ap.add_argument("--name")
     ap.add_argument("--clean", default=None, help="obstruction mask png (skyprep.SkyClean)")
+    ap.add_argument("--pool", default=None, help="timm global_pool, e.g. avg (mean of patch tokens) / token")
     a = ap.parse_args()
 
     from train import readable_filter
@@ -111,7 +112,7 @@ def main():
     ids, pfiles, id_col, label_col = expected_ids(a.pred_dir, a.sample_sub, a.sub_id_col, a.sub_label_col) \
         if a.pred_dir else ([], [], "id", "label")
     mask, crop = not a.no_mask, not a.no_crop
-    Xtr, oktr, Xpr, okpr, key = get_features(a.model, a.img_size, mask, crop, paths, pfiles, device, a.tta, clean=a.clean)
+    Xtr, oktr, Xpr, okpr, key = get_features(a.model, a.img_size, mask, crop, paths, pfiles, device, a.tta, clean=a.clean, pool=a.pool)
     name = a.name or f"probe_{key}"
     out = RUNS / name; out.mkdir(parents=True, exist_ok=True)
 

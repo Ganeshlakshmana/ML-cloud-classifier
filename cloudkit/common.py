@@ -399,14 +399,14 @@ def build_transforms(size, mean, std, mask=True, mask_ratio=0.98, crop=True, tra
     return T.Compose(ops)
 
 
-def create_model(name, num_classes, img_size, pretrained=True):
+def create_model(name, num_classes, img_size, pretrained=True, **kw):
     """timm model; transformers (ViT/Swin/DINOv2) get img_size so 224 px works
     even when their default is 518. CNNs don't take img_size -> retry without."""
     import timm
     try:
-        return timm.create_model(name, pretrained=pretrained, num_classes=num_classes, img_size=img_size)
+        return timm.create_model(name, pretrained=pretrained, num_classes=num_classes, img_size=img_size, **kw)
     except TypeError:
-        return timm.create_model(name, pretrained=pretrained, num_classes=num_classes)
+        return timm.create_model(name, pretrained=pretrained, num_classes=num_classes, **kw)
 
 
 def pick_device(prefer=None):
