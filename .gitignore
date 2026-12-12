@@ -9,3 +9,7 @@ __pycache__/
 *.npz
 *.zip
 .DS_Store
+
+# local-only: research notes, working plan, dev tools, app config
+/_reference/
+/.claude/
