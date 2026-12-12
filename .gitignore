@@ -1,6 +1,6 @@
 # data and outputs stay out of git (large / regenerable)
-data/
-runs/
+/data/
+/runs/
 cloudkit/.venv/
 .venv/
 __pycache__/

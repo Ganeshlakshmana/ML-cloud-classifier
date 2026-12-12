@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--sample-sub"); ap.add_argument("--sub-id-col"); ap.add_argument("--sub-label-col")
     ap.add_argument("--label-as", choices=["name", "index"], default="name")
     ap.add_argument("--name")
+    ap.add_argument("--method", choices=["auto", "average", "weights", "bias", "single"], default="auto",
+                    help="force a combination instead of the automatic honest-score choice")
     a = ap.parse_args()
 
     loaded = [load_exp(e) for e in a.exps]
@@ -100,6 +102,10 @@ def main():
     robustness = ["plain average", "greedy weights (nested)", "best single", "weights + class bias (nested)"]
     top = max(s for s, _, _ in results.values())
     choice = next(nm for nm in robustness if results[nm][0] >= top - 0.005)
+    if a.method != "auto":
+        choice = {"average": "plain average", "weights": "greedy weights (nested)",
+                  "bias": "weights + class bias (nested)", "single": "best single"}[a.method]
+        print(f" [forced] --method {a.method}")
     print(f"\n -> using: {choice}  (highest honest score; ties within 0.005 prefer averaging over tuning)")
     if any(lo > 0 for nm, (_, lo, _) in results.items() if nm != "best single"):
         print("    ensembling gives a REAL gain over the best single model")
