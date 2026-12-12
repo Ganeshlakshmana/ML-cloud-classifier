@@ -408,6 +408,10 @@ def create_model(name, num_classes, img_size, pretrained=True, **kw):
     """timm model; transformers (ViT/Swin/DINOv2) get img_size so 224 px works
     even when their default is 518. CNNs don't take img_size -> retry without."""
     import timm
+    if name.startswith("swin_") and img_size != 224 and img_size % 32 == 0 and "window_size" not in kw:
+        # Swin's last stage is img/32 px wide: use that as the window (288 -> 9) so every stage tiles exactly
+        # instead of padding; timm interpolates the pretrained relative-position tables to the new window.
+        kw["window_size"] = img_size // 32
     try:
         return timm.create_model(name, pretrained=pretrained, num_classes=num_classes, img_size=img_size, **kw)
     except TypeError:
